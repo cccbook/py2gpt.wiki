@@ -4,7 +4,26 @@ ChatGPT 的背後是 GPT3/GPT4 ，而 GPT 模型的核心則是 Google 2018 年�
 
 * [Attention Is All You Need (PDF)](https://arxiv.org/pdf/1706.03762.pdf)
 
-該論文提出了一個稱為 Transformer 模型，基本上屬於《從序列到序列》(seq2seq) 的一種模型，只是其 Encoder / Decoder 分別都改用 Attention 取代。
+該論文提出了一個稱為 Transformer 模型，基本上屬於《從序列到序列》(seq2seq) 的一種模型，其中包含了 Encoder / Decoder 兩部分。
 
-後來，Google 採用 Transformer 的 Encoder 部份去發展出了 BERT/BARD 等模型，而 OpenAI 則採用了 Decoder 部份去發展出了 GPT1/GPT2/GPT3/GPT4 等模型
+早期的 seq2seq 都是用循環神經網路 (RNN/GRU/LSTM) 的模型去實作，但在 Transformer 模型裡，改用了 Attention 來實作。
+
+後來，Google 採用 Transformer 的 Encoder 部份去發展出了 BERT/BARD 等模型，而 OpenAI 則採用了 Transformer 的 Decoder 部份去發展出了 GPT1/GPT2/GPT3/GPT4 等模型
+
+若你想要透過本書學會 GPT 模型與技術，只需要下列知識背景：
+
+1. 看得懂 Python 程式碼
+2. 知道微積分中的鏈鎖規則
+
+但是你不需要先準備好很多很深的數學知識才能開始 ...
+
+因為深度學習背後的核心數學就是《偏微分+鏈鎖規則》，剩下其實大部分都是《直覺+硬 train 一發的暴力法》
+
+我自己的學習過程，其實主要是看了 Kaparthy 的兩篇網誌，加上兩個 github 程式專案，大致就能理解這些技術了。
+
+剩下的，就靠我自己去玩 PyTorch ，還有看 GPT 的第一篇論文，差不多就夠了
+
+* [Improving Language Understanding by Generative Pre-Training (PDF)](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
+
+不過，我其實花了將近十年，才把這些程式背後的知識建立起來，但在這本書中，我會將這些知識系統性的呈現出來，讓每個會 Python 與基本微積分的人，都能學會 ChatGPT 背後的那些技術。
 
