@@ -1,6 +1,6 @@
 ## ChatGPT 背後的技術
 
-* [簡介](Home)
+* [簡介](introduction)
 * [梯度下降法](grad)
 * [詞向量與 Embed 層](embed)
 * [RNN循環神經網路](rnn)
