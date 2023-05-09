@@ -1,0 +1,7 @@
+## ChatGPT 背後的技術
+
+* [簡介](Home)
+* [梯度下降法](grad)
+* [詞向量與 Embed 層](embed)
+* [RNN循環神經網路](rnn)
+* [GPT與注意力](gpt)
