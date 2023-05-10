@@ -11,6 +11,7 @@
 
 ## 專案
 
+* [MinRNN](minrnn)
 * [MicroGrad](micrograd)
 * [MinGPT](mingpt)
 
