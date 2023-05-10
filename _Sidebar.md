@@ -1,4 +1,4 @@
-## ChatGPT 背後的技術
+## ChatGPT 背後的數學與程式
 
 * [簡介](introduction)
 * [梯度下降法](grad)
