@@ -21,8 +21,8 @@ ChatGPT 的背後是 GPT3/GPT4 ，而 GPT 模型的核心則是 Google 2018 年�
 
 我自己的學習過程，其實主要是看了 Kaparthy 的兩篇網誌
 
-* 網誌 1 -- http://karpathy.github.io/neuralnets/
-* 網誌 2 -- http://karpathy.github.io/2015/05/21/rnn-effectiveness/
+* 網誌 1 -- [Hacker's guide to Neural Networks](http://karpathy.github.io/neuralnets/)
+* 網誌 2 -- [The Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/)
 
 再加上兩個 github 程式專案
 
@@ -36,7 +36,10 @@ ChatGPT 的背後是 GPT3/GPT4 ，而 GPT 模型的核心則是 Google 2018 年�
 * 論文 1 -- [Attention Is All You Need (PDF)](https://arxiv.org/pdf/1706.03762.pdf)
 * 論文 2 -- [Improving Language Understanding by Generative Pre-Training (PDF)](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
 
-大致就能理解《從微分到 GPT》的原理與程式了！
+大致就能理解《從微分到 GPT》的原理與程式了
 
-不過，我其實花了將近十年，才把這些程式背後的知識建立起來，但在這本書中，我會將這些知識系統性的呈現出來，讓每個會 Python 與基本微積分的人，都能學會 ChatGPT 背後的那些技術。
+不過，我其實花了將近十年，才把這些程式背後的知識建立起來 ...
+
+但在這本書中，我會將這些知識系統性的呈現出來，讓每個會 Python 與基本微積分的人，都能學會 ChatGPT 背後的那些技術！
+
 
