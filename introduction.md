@@ -19,11 +19,24 @@ ChatGPT 的背後是 GPT3/GPT4 ，而 GPT 模型的核心則是 Google 2018 年�
 
 因為深度學習背後的核心數學就是《偏微分+鏈鎖規則》，剩下其實大部分都是《直覺+硬 train 一發的暴力法》
 
-我自己的學習過程，其實主要是看了 Kaparthy 的兩篇網誌，加上兩個 github 程式專案，大致就能理解這些技術了。
+我自己的學習過程，其實主要是看了 Kaparthy 的兩篇網誌
 
-剩下的，就靠我自己去玩 PyTorch ，還有看 GPT 的第一篇論文，差不多就夠了
+* 網誌 1 -- http://karpathy.github.io/neuralnets/
+* 網誌 2 -- http://karpathy.github.io/2015/05/21/rnn-effectiveness/
 
-* [Improving Language Understanding by Generative Pre-Training (PDF)](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
+再加上兩個 github 程式專案
+
+* 專案 1 -- https://github.com/karpathy/micrograd
+    * 展示了《偏微分+鏈鎖規則》如何被用在《反傳遞演算法》上去快速計算梯度 (這個主題也稱為自動微分)
+* 專案 2 -- https://github.com/karpathy/minGPT
+    * 展示了 GPT 的模型與運作方法
+
+然後搭配下列兩篇論文
+
+* 論文 1 -- [Attention Is All You Need (PDF)](https://arxiv.org/pdf/1706.03762.pdf)
+* 論文 2 -- [Improving Language Understanding by Generative Pre-Training (PDF)](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
+
+大致就能理解《從微分到 GPT》的原理與程式了！
 
 不過，我其實花了將近十年，才把這些程式背後的知識建立起來，但在這本書中，我會將這些知識系統性的呈現出來，讓每個會 Python 與基本微積分的人，都能學會 ChatGPT 背後的那些技術。
 
