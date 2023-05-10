@@ -2,6 +2,7 @@
 
 * [簡介](introduction)
 * [梯度下降法](grad)
+* [反傳遞算法](backprop)
 * [詞向量與 Embed 層](embed)
 * [RNN循環神經網路](rnn)
 * [GPT與注意力](gpt)
