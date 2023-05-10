@@ -8,3 +8,10 @@
 * [Embed 層](embed)
 * [RNN循環神經網路](rnn)
 * [GPT與注意力](gpt)
+
+## 專案
+
+* [MicroGrad](micrograd)
+* [MinGPT](mingpt)
+
+
