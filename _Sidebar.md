@@ -2,7 +2,7 @@
 
 * [簡介](introduction)
 * [梯度下降法](grad)
-* [反傳遞算法](backprop)
+* [反傳遞算法](backProp)
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
 * [Embed 層](embed)
