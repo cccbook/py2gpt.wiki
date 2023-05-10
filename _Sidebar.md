@@ -7,7 +7,8 @@
 * [Encoder-Decoder](encoderDecoder)
 * [Embed 層](embed)
 * [RNN循環神經網路](rnn)
-* [GPT與注意力](gpt)
+* [GPT](gpt)
+* [Attention 注意力](attention)
 
 ## 專案
 
