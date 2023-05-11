@@ -4,6 +4,7 @@
 * [梯度下降法](grad)
 * [專案:NumGrad](numGrad)
 * [反傳遞算法](backProp)
+* [損失函數](loss)
 * [專案:MicroGrad](microGrad)
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
