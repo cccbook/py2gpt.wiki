@@ -1,3 +1,9 @@
+# 損失函數 Loss
+
+對於 Regression 問題，常用最小平方法當損失函數。
+
+對於分類問題，常用 CrossEntropy + Softmax 當損失函數
+
 ## Softmax 的反傳遞數學公式
 
 * [Softmax with cross-entropy](https://mattpetersen.github.io/softmax-with-cross-entropy) (超讚)
