@@ -80,19 +80,20 @@ $$\min_{\beta_0, \beta_1} \sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i)^2$$
 
 最小二乘法中的模型參數可以通過求解以下方程組得到：
 
-$$\begin{bmatrix}
+$$
+\begin{bmatrix}
 n & \sum_{i=1}^n x_i \\
 \sum_{i=1}^n x_i & \sum_{i=1}^n x_i^2 \\
 \end{bmatrix}
 \begin{bmatrix}
 \beta_0 \\
 \beta_1 \\
-\end{bmatrix}
-=
+\end{bmatrix} =
 \begin{bmatrix}
 \sum_{i=1}^n y_i \\
 \sum_{i=1}^n x_i y_i \\
-\end{bmatrix}$$
+\end{bmatrix}
+$$
 
 其中 $n$ 是樣本數。
 
