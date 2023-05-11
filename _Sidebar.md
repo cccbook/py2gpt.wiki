@@ -2,7 +2,19 @@
 
 * [簡介](introduction)
 * [梯度下降法](grad)
-* [反傳遞算法](backprop)
-* [詞向量與 Embed 層](embed)
+* [專案:NumGrad](numGrad)
+* [反傳遞算法](backProp)
+* [損失函數](loss)
+* [專案:MicroGrad](microGrad)
+* [詞向量](wordVector)
+* [Encoder-Decoder](encoderDecoder)
+* [Embed 層](embed)
 * [RNN循環神經網路](rnn)
-* [GPT與注意力](gpt)
+* [專案:MinRNN](minRnn)
+* [Attention 注意力](attention)
+* [GPT](gpt)
+* [專案:MinGPT](minGpt)
+
+
+
+
