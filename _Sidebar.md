@@ -6,6 +6,7 @@
 * [反傳遞算法](backProp)
 * [損失函數](loss)
 * [專案:MicroGrad](microGrad)
+* [專案:MacroGrad](macroGrad)
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
 * [Embed 層](embed)
