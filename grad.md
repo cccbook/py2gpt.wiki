@@ -237,3 +237,4 @@ $ python gdArray.py
 ## 參考文獻
 
 * [Gradient Descent - THE MATH YOU SHOULD KNOW](https://www.youtube.com/watch?v=-p1ldISb90Q)
+* [Learning Model : Gradient Descent 介紹與數學原理 (轉錄)](https://medium.com/ai%E5%8F%8D%E6%96%97%E5%9F%8E/learning-model-gradient-descent-%E4%BB%8B%E7%B4%B9%E8%88%87%E6%95%B8%E5%AD%B8%E5%8E%9F%E7%90%86-%E8%BD%89%E9%8C%84-53ed205a289e)
