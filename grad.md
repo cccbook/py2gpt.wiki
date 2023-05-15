@@ -218,7 +218,7 @@ $ python gdArray.py
 
 我們將完整的程式專案，放在以下 NumGrad 專案當中，請執行該專案並詳細閱讀之，這樣才能真正理解梯度下降法是如何運作的，這是《神經網路深度學習的最核心觀念》。
 
-* https://github.com/cccbook/py2gpt/tree/master/02p-NumGrad
+* https://github.com/cccbook/py2gpt/tree/master/02a-NumGrad
 
 ## 梯度下降法的缺點
 
