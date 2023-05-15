@@ -42,4 +42,11 @@ ChatGPT 的背後是 GPT3/GPT4 ，而 GPT 模型的核心則是 Google 2018 年�
 
 但在這本書中，我會將這些知識系統性的呈現出來，讓每個會 Python 與基本微積分的人，都能學會 ChatGPT 背後的那些技術！
 
+閱讀本書，務必搭配程式碼一起學習，請先安裝 git 之後，先 clone 以下的專案
+
+```
+git clone https://github.com/cccbook/py2gpt
+```
+
+然後在每一章的講解中，對照著專案中各個資料夾，去執行對應的程式碼！
 
