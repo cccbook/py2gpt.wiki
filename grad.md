@@ -226,8 +226,12 @@ $ python gdArray.py
 
 假如函數 f 的參數有 n 個，那麼要算出梯度，就必須重複的呼叫 n 次以上的 f 函數，因為每個變數都要計算偏微分，每次計算偏微分都要多算一次 f 函數。
 
+換句話說，我們必須計算出每個 $x_i$ 的偏微分函數值 $\frac{\partial f}{\partial x_i}$ ，所以要計算下列 n 個 f 函數值
 
-    例如要計算 $\frac{\partial f}{\partial x_1}$ 的偏微分，就要算出 $f(x_1+h, ....)
+* 要算偏微分 $\frac{\partial f}{\partial x_1}$ ，就要先算出 $f(x_1+h, x_2,...., x_n)$
+* 要算偏微分 $\frac{\partial f}{\partial x_2}$ ，就要先算出 $f(x_1, x_2+h, ...., x_n)$
+* ...
+* 要算偏微分 $\frac{\partial f}{\partial x_2}$ ，就要先算出 $f(x_1, x_2, ...., x_n+h)$
 
 這樣當參數數量 n 很大的時候，梯度的計算就會變得很慢，因此我們必須想辦法加速《梯度的計算速度》。
 
