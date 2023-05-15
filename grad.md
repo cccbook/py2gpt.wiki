@@ -114,82 +114,58 @@ $$
 \frac{\partial }{\partial y} f(x,y) = \lim_{h \to 0} \frac{f(x,y+h)-f(x,y)}{h}
 $$
 
-於是我們可以寫一個函數 df 來計算偏微分：
+在以下程式中，於是我們寫了一個函數 df 來計算偏微分 
+
+例如  
+
+1. df(f, p, 0) 是 f 對 x 的偏微分
+2. df(f, p, 1) 是 f 對 y 的偏微分
+
 
 ```py
-# 函數 f 對變數 k 的偏微分: df / dk
-def df(f, p, k, step=0.01):
+h = 0.01
+
+# df(f, p, k) 為函數 f 對變數 k 的偏微分: df / dp[k]
+# 例如在 p 是二維點的情況下，函數 f(p) = f(x,y) 的情況
+#     k=0 時偏微分是 df/dx, k=1 時偏微分是 df/dy
+def df(f, p, k):
     p1 = p.copy()
-    p1[k] = p[k]+step
-    return (f(p1) - f(p)) / step
-```
+    p1[k] += h
+    return (f(p1) - f(p)) / h
 
-這樣我們就可以用下列指令計算出 f(x,y) 在 (1,1) 這點的偏導數：
-
-```py
-p = [1.0, 1.0]
-print('nn.df(f, p, 0) = ', nn.df(f, p, 0))
-```
-
-* [diff.py](https://github.com/cccbook/py2gpt/blob/master/02-%E6%A2%AF%E5%BA%A6/01-%E5%BE%AE%E5%88%86/diff.py)
-
-只要我們對每個變數都取偏導數，然後形成一個向量，就能計算出《梯度》了！ 其 python 程式如下：
-
-```py
 # 函數 f 在點 p 上的梯度
-def grad(f, p, step=0.01):
+def grad(f, p):
     gp = p.copy()
     for k in range(len(p)):
-        gp[k] = df(f, p, k, step)
+        gp[k] = df(f, p, k)
     return gp
-```
 
-於是我們可以用 grad() 下列程式計算 f 在 (1,1) 這點的梯度。
-
-```py
-p = [1.0, 1.0]
-print('grad(f,p) = ', nn.grad(f, p))
-```
-
-假如我們定義函數 f 為 $`f(x,y) = x^2+y^2`$ ，那麼 f 在 (1,1) 的梯度將會是 (2x, 2y) = (2,2)。
-
-讓我們用程式實作一下，並驗證看看梯度的計算是否正確：
-
-先定義函數 $`f(x,y) = x^2+y^2`$
-
-```py
-import nn
-
+ # f(x,y)=x*x+y*y
 def f(p):
     [x,y] = p
-    return x*x + y*y
+    return x * x + y * y
 
-p = [1.0, 3.0]
-print('grad(f,p) = ', nn.grad(f, p))
+p = [x,y] = [1,3]
+print('p=', p) # p = [x,y] = [1, 3], 我們想算這一點的梯度
+print('df(f, 0) = ', df(f, p, 0)) # x 方向的偏微分 df/dx = 2
+print('df(f, 1) = ', df(f, p, 1)) # y 方向的偏微分 df/dy = 6
+print('grad(f)=', grad(f, p)) # 梯度 = (df/dx, df/dy) = (2,6)
 
-```
+'''
+執行結果
 
-然後呼叫我們的示範套件 nn，看看其計算結果是否正確：
+$ python grad.py
+p= [1, 3]
+df(f, 0) =  2.009999999999934
+df(f, 1) =  6.009999999999849
+grad(f)= [2.009999999999934, 6.009999999999849]
+'''
 
-```py
-import nn
+只要我們對每個變數都取偏微分，像程式中的 grad(f, p) 函數那樣，就能計算出《梯度》向量了！ 
 
-def f(p):
-    [x,y] = p
-    return x*x + y*y
+在上述程式中，我們定義函數 f 為 $f(x,y) = x^2+y^2$ ，那麼 f 在 (x=1,y=3) 的梯度將會是 (2x, 2y) = (2,6)。
 
-p = [1.0, 3.0]
-print('grad(f,p) = ', nn.grad(f, p))
-```
-
-執行結果如下：
-
-```
-$ python gradTest.py
-grad(f,p) =  [2.009999999999934, 6.009999999999849]
-```
-
-您可以看到《偏微分與梯度》的計算，基本上都非常接近，所以是正確的。
+但由於我們使用的是《浮點數》，而且 h 設為 0.001 ，所以計算出來的梯度有小小的誤差，那是正常的！
 
 ### 梯度下降法
 
