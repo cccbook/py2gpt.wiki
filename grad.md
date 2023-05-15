@@ -1,8 +1,6 @@
 # 梯度下降法
 
-* [Gradient Descent - THE MATH YOU SHOULD KNOW](https://www.youtube.com/watch?v=-p1ldISb90Q)
-
-深度學習 (Deep Learning) 是人工智慧領域當紅的技術，說穿了其實就是原本的《神經網路》(Neural Network) ，不過由於加上了一些新的模型 (像是捲積神經網路 CNN, 循環神經網路 RNN 與生成對抗網路 GAN)，還有在神經網路的層數上加深很多，從以往的 3-4 層，提升到了十幾層，甚至上百層，於是我們給這些新一代的《神經網路》技術一個統稱，那就是《深度學習》。
+ChatGPT 背後是 GPT3/GPT4 模型，GPT 是基於 Google 所提出的 Attention 機制的一種深度學習(Deep Learning) 模型，深度學習說穿了其實就是原本的《神經網路》(Neural Network) ，不過由於加上了一些新的模型 (像是捲積神經網路 CNN, 循環神經網路 RNN，生成對抗網路 GAN 和目前在語言上表現最好的 Transformer 模型)，以及在神經網路的層數上加深很多，從以往的 3-4 層，提升到了十幾層，甚至上百層，於是我們給這些新一代的《神經網路》技術一個統稱，那就是《深度學習》。
 
 雖然《深度學習》的神經網路層數變多了，《網路模型》也多了一些，但是背後的學習算法和運作原理並沒有多大改變，仍然是以《梯度下降》(Gradient Descendent) 和《反傳遞算法》(Back Propagation) 為主。
 
@@ -35,6 +33,43 @@ $$
 如果這個函數還具有《通用延展性》，也就是在《非學習樣本上》也表現得同樣良好，那麼這個函數基本上就解決了該問題。
 
 在本文中，我們將從《梯度下降法》開始，讓熟悉程式的人能夠輕易的透過《程式》來理解《深度學習背後的那些數學》！
+
+## 微分
+
+梯度的基礎是偏微分，其實就是多變數函數對某一變數的微分，但是大學時期，我們常常都只學單變數微分，所以先讓我們回顧一下單變數微分的基本定義：
+
+$$
+\lim_{dx \to 0} \frac{f(x+dx)-f(x)}/dx
+$$
+
+這個定義在視覺上就是斜率。
+
+如果把上列定義寫為程式，那就會像下列的 diff 函數這樣
+
+```
+h = 0.001
+
+def diff(f, x):
+    df = f(x+h)-f(x)
+    return df/h
+
+def square(x):
+    return x**2
+
+def power3(x):
+    return x**3
+
+print('diff(square,2)=', diff(square, 2)) # x**2 的微分為 2x, x=2 時斜率為 2*2 = 4
+print('diff(power3,2)=', diff(power3, 2)) # x**3 的微分為 3x**2, x=2 時斜率為 3*2*2 = 12
+
+'''
+執行結果 
+
+$ python diff.py
+diff(square,2)= 4.000999999999699
+diff(power3,2)= 12.006000999997823
+'''
+```
 
 ## 梯度
 
@@ -93,6 +128,8 @@ def df(f, p, k, step=0.01):
 p = [1.0, 1.0]
 print('nn.df(f, p, 0) = ', nn.df(f, p, 0))
 ```
+
+* [diff.py](https://github.com/cccbook/py2gpt/blob/master/02-%E6%A2%AF%E5%BA%A6/01-%E5%BE%AE%E5%88%86/diff.py)
 
 只要我們對每個變數都取偏導數，然後形成一個向量，就能計算出《梯度》了！ 其 python 程式如下：
 
@@ -198,7 +235,7 @@ $ python .\gradientDescendentTest.py
 
 以上的程式放在下列 github 專案當中，透過閱讀程式碼，您應該會進一步理解完整的程式寫法。
 
-* https://github.com/ccccourse/ai/blob/master/python/03-neuralnet/nn.py
+* https://github.com/cccbook/py2gpt/tree/master/02p-NumGrad
 
 ### 梯度下降法的缺點
 
@@ -209,3 +246,7 @@ $ python .\gradientDescendentTest.py
 這樣當參數數量 n 很大的時候，梯度的計算就會變得很慢，因此我們必須想辦法加速《梯度的計算速度》。
 
 而《反傳遞演算法》，就是用來加速《梯度計算》的一種方法，這種方法依靠的是《自動微分》功能，想辦法從後面一層的差值，計算出前面一層應該調整的方向與大小。
+
+## 參考文獻
+
+* [Gradient Descent - THE MATH YOU SHOULD KNOW](https://www.youtube.com/watch?v=-p1ldISb90Q)
