@@ -1,11 +1,11 @@
 ## ChatGPT 背後的數學與程式
 
-* [1. 簡介](introduction)
-* [2. 梯度下降法](grad)
-* [2.1 - 專案:NumGrad](../02p-numGrad)
-* [3. 反傳遞算法](backProp)
-* [3.1 - 專案:MicroGrad](../03p-microGrad)
-* [3.2 - 損失函數](loss)
+1. [簡介](introduction)
+2. [2. 梯度下降法](grad)
+    * [專案:NumGrad](../02p-numGrad)
+3. [反傳遞算法](backProp)
+    * [專案:MicroGrad](../03p-microGrad)
+    * [損失函數](loss)
 * [4. GPT](gpt)
 * [4.1 - 專案:MinGPT](../06p-minGpt)
 * [4.2 - 詞向量](wordVector)
