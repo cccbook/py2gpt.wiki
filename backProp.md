@@ -1,161 +1,344 @@
 # 反傳遞演算法
 
-本文為 ChatGPT 寫的，但有點不好懂，Karpathy 有寫一個簡單的《梯度引擎》(反傳遞演算法的核心) 程式，然後我利用 ChatGPT 來解說，請參考下文。
+在前文 [從微分到梯度下降法](https://github.com/cccbook/py2gpt/wiki/grad) 當中，我們說明了如何計算《偏微分與梯度》然後寫了一個《梯度下降法》，用來尋找函數的最低點。
 
-* [micrograd](micrograd)
+如果使用數值的方式計算梯度，那麼就要計算 $\frac{f(x+h, y) - f(x, y)}{h}$, $\frac{f(x, y+h) - f(x, y)}{h}$ 這樣的方式，重複呼叫 f 幾次後達成的。
 
-## 前向傳遞和反向傳遞
+假如函數 f 的參數有 n 個，那麼要算出梯度，就必須重複的呼叫 n 次以上的 f 函數，因為每個變數都要計算偏微分，每次計算偏微分都要多算一次 f 函數。
 
-在深度學習中，前向傳遞和反向傳遞是深度學習模型中最重要的兩個步驟。這兩個步驟分別是模型的預測和模型參數的更新，是實現深度學習的核心步驟。
+換句話說，我們必須計算出每個 $x_i$ 的偏微分函數值 $\frac{\partial f}{\partial x_i}$ ，所以要計算下列 n 個 f 函數值
 
-### 前向傳遞
+* 要算偏微分 $\frac{\partial f}{\partial x_1}$ ，就要先算出 $f(x_1+h, x_2,...., x_n)$
+* 要算偏微分 $\frac{\partial f}{\partial x_2}$ ，就要先算出 $f(x_1, x_2+h, ...., x_n)$
+* ...
+* 要算偏微分 $\frac{\partial f}{\partial x_n}$ ，就要先算出 $f(x_1, x_2, ...., x_n+h)$
 
-前向傳遞是指將輸入通過神經網絡進行運算，得到預測值的過程。它包括以下步驟：
+這樣當參數數量 n 很大的時候，梯度的計算就會變得很慢，因此我們必須想辦法加快《梯度的計算速度》。
 
-1. 將輸入送入神經網絡中的第一層；
-2. 通過第一層的運算，得到第二層的輸入；
-3. 通過第二層的運算，得到第三層的輸入；
-4. 以此類推，直到得到輸出。
+這就是為何需要《反傳遞算法》的原因了！
 
-在這個過程中，每一層的運算都是由神經網絡中的權重和偏置所決定的。
+## 計算圖
 
-### 反向傳遞
+一個函數，我們通常可以分解成一連串的《加減乘除》運算，然後繪製成計算圖。
 
-反向傳遞是指通過梯度下降法，計算出每個參數的梯度，以此來更新參數的過程。它包括以下步驟：
+舉例而言， `f(x,y,z) = (x + y) * z` ， 我們可以將其繪製成下列計算圖
 
-1. 計算出損失函數對輸出的偏導數；
-2. 將輸出的偏導數通過每一層的運算，計算出每一層的偏導數；
-3. 通過偏導數和鏈式法則，計算出每個參數的梯度；
-4. 使用梯度下降法，更新每個參數的值。
-5. 反向傳遞的過程中，每一層的偏導數都是由上一層的偏導數和該層的運算所決定的。
+![](./img/backAddMul.png)
 
-### 前向傳遞和反向傳遞的關係
-
-前向傳遞和反向傳遞是密切相關的，它們共同完成了深度學習模型的訓練。具體來說，前向傳遞計算出了預測值，而反向傳遞計算出了每個參數的梯度，這些梯度用於更新參數的值，使得預測值更接近實際值。
-
-
-## 反傳遞演算法的基本原理
-
-在深度學習模型中，模型的訓練過程就是通過損失函數反向傳遞誤差，更新模型參數的過程。反向傳遞算法就是用來計算損失函數對模型參數的梯度。
-
-假設我們有一個前向傳遞的計算過程：
-
-$$y = f_3(f_2(f_1(x)))$$
-
-其中， $f_1$ 、 $f_2$ 和 $f_3$ 是三個層， $x$ 是輸入， $y$ 是輸出。我們將 $f_1$ 、 $f_2$ 和 $f_3$ 組成一個深度學習模型，這個模型的訓練就是通過反向傳遞算法來更新模型參數。
-
-反向傳遞算法的主要思路是利用鏈式法則（chain rule）來計算損失函數對模型參數的偏導數。具體來說，反向傳遞算法分為以下幾步：
-
-1. 正向傳遞計算模型輸出 $y$
-2. 計算損失函數 $L$ 對 $y$ 的偏導數 $\frac{\partial L}{\partial y}$
-3. 用鏈式法則計算 $L$ 對每一個參數的偏導數 $\frac{\partial L}{\partial f_3}$、 $\frac{\partial L}{\partial f_2}$  和 $\frac{\partial L}{\partial f_1}$
-4. 利用計算出來的偏導數，應用梯度下降等最優化算法來更新參數。
-
-其中，步驟 2 和 3 是反向傳遞算法的核心。在進行反向傳遞之前，需要先將模型的參數進行初始化。在每一次迭代中，將損失函數對模型參數的偏導數通過梯度下降法更新模型參數，直到損失函數收斂或達到最大迭代次數為止。
-
-在反向傳遞的過程中，我們需要計算每個參數的梯度，以便更新它們以最小化損失函數。使用鏈式法則，我們可以通過將損失函數的梯度向量乘以每個參數的局部梯度來計算每個參數的梯度。
-
-具體來說，對於一個參數 $w_i$ ，其梯度可以通過以下公式計算：
-
-$$\frac{\partial L}{\partial w_i} = \frac{\partial L}{\partial z} \frac{\partial z}{\partial w_i}$$
-
-其中 $L$ 是損失函數， $z$ 是激活函數的輸出， $\frac{\partial L}{\partial z}$ 是損失函數對輸出的梯度， $\frac{\partial z}{\partial w_i}$ 是輸出對 $w_i$ 的局部梯度。
-
-對於一個具有多個參數的模型，我們可以通過將每個參數的梯度存儲在一個梯度向量 $\nabla_w L$ 中，並使用梯度下降等優化算法更新參數。
-
-在實現反向傳遞時，我們通常使用自動微分框架（例如 PyTorch）來計算梯度，該框架可以根據正向計算圖自動計算梯度，從而省去手動計算梯度的繁瑣過程。
-
-## 反傳遞演算法的實現
-
-反傳遞演算法(backpropagation algorithm)是深度學習中常用的一種訓練神經網絡的方法。該算法利用梯度下降法對神經網絡的參數進行更新，以使得神經網絡的輸出盡可能地接近標籤(label)。
-
-反傳遞演算法的實現包括以下幾個步驟：
-
-1. 前向傳遞(forward propagation)：計算神經網絡的輸出。
-2. 計算損失(loss)：根據神經網絡的輸出和標籤計算損失。
-3. 反向傳遞(backward propagation)：計算每個參數對損失的梯度。
-4. 參數更新：根據梯度下降法對參數進行更新。
-
-以下是反傳遞演算法的具體實現步驟：
-
-1. 前向傳遞(forward propagation)：
-
-    對於每一個訓練樣本，計算神經網絡的輸出。
-
-    以多層感知機(MLP)為例，對於一個訓練樣本 $x_i$，其輸出可以表示為：
-
-    $$y_i = f(W_2 f(W_1 x_i + b_1) + b_2)$$
-
-    其中， $W_1$ 和 $W_2$ 分別表示第一層和第二層的權重矩陣， $b_1$ 和 $b_2$ 分別表示第一層和第二層的偏差向量，$f$ 表示激活函數。
-
-2. 計算損失(loss)：
-
-    根據神經網絡的輸出和標籤計算損失。
-
-    以分類問題為例，訓練樣本的標籤可以表示為 $y_{i, label}$，損失可以表示為：
-
-    $$L_i = -\sum_{k=1}^K y_{i, label}^k \log y_i^k$$
-
-    其中， $K$ 表示分類的類別數。
-
-3. 反向傳遞(backward propagation)：
-
-    計算每個參數對損失的梯度。
-
-## Python + Pytorch實現
-
-在實現反向傳播演算法時，需要注意以下幾個細節：
-
-1. 梯度初始化：在訓練模型之前，需要將權重和偏差的梯度初始化為0。這可以通過在模型中定義一個zero_grad函數來實現。
-
-2. 參數更新：在計算完每個參數的梯度後，需要使用梯度下降法或其他優化算法來更新參數值。
-
-3. 梯度裁剪：由於深度學習模型中存在梯度爆炸或梯度消失的問題，因此需要對梯度進行裁剪。這可以通過計算梯度的L2範數並將其截斷為一個給定的閾值來實現。
-
-4. 批次處理：通常在訓練過程中使用批次處理來加快訓練速度。在反向傳播過程中，需要將每個批次的損失和梯度相加，然後將其除以批次大小，以獲得平均損失和梯度。
-
-以下是一個使用PyTorch實現反向傳播的例子：
+這時候如果我們用函數 (add, mul) 的方式改寫上述 f(x,y,z) 函數，就會變成
 
 ```py
-import torch
-import torch.nn as nn
-import torch.optim as optim
-
-# 定義一個簡單的線性模型
-class LinearModel(nn.Module):
-    def __init__(self):
-        super(LinearModel, self).__init__()
-        self.linear = nn.Linear(1, 1)
-    
-    def forward(self, x):
-        return self.linear(x)
-
-# 初始化模型和優化器
-model = LinearModel()
-optimizer = optim.SGD(model.parameters(), lr=0.01)
-
-# 設置損失函數
-criterion = nn.MSELoss()
-
-# 設置訓練數據
-x_train = torch.Tensor([[1.0], [2.0], [3.0], [4.0]])
-y_train = torch.Tensor([[2.0], [4.0], [6.0], [8.0]])
-
-# 訓練模型
-for epoch in range(100):
-    # 前向傳播
-    y_pred = model(x_train)
-    
-    # 計算損失
-    loss = criterion(y_pred, y_train)
-    
-    # 反向傳播
-    optimizer.zero_grad()
-    loss.backward()
-    nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)  # 梯度裁剪
-    optimizer.step()
-    
-    # 輸出損失
-    print('Epoch [{}/{}], Loss: {:.4f}'.format(epoch+1, 100, loss.item()))
-
+def f(x,y,z):
+    q = add(x,y)
+    return mul(q,z)
 ```
+
+對於乘法，我們知道進行偏微分時，其梯度的計算方式為：
+
+$\frac{\partial(f)}{\partial(z)}=q$
+
+$\frac{\partial(f)}{\partial(q)}=z$
+
+然後對於加法，我們知道進行偏微分時，其梯度的計算方式為：
+
+$\frac{\partial(q)}{\partial(x)}=y$
+
+$\frac{\partial(q)}{\partial(y)}=x$
+
+於是透過鏈鎖規則，我們可以知道
+
+$\frac{\partial(f)}{\partial(x)}=\frac{\partial(f)}{\partial(q)} \frac{\partial(q)}{\partial(x)} = z * 1$
+
+這種透過鏈鎖規則，一層一層反傳遞，把函數 f 對各個參數 (x,y,z...) 的偏微分計算出來的方式，就稱為反傳遞算法。
+
+在上述範例中，進行反傳遞算法時，我們必須先根據輸入，例如 (x=-2,y=5,z=-4) ，計算一次正傳遞，把計算圖中每個節點的輸出都算出來 (q=3,f=-12)。
+
+然後在反傳遞時，我們就可以計算出各個變數的偏微分值，像是 
+
+$\frac{\partial(f)}{\partial(q)} = z = -4$
+
+$\frac{\partial(f)}{\partial(z)} = q = 3$
+
+接著繼續進行反傳遞，於是得知
+
+$\frac{\partial(f)}{\partial(x)}=\frac{\partial(f)}{\partial(q)} \frac{\partial(q)}{\partial(x)} = z * 1 = -4 * 1 = -4$
+
+$\frac{\partial(f)}{\partial(y)}=\frac{\partial(f)}{\partial(q)} \frac{\partial(q)}{\partial(y)} = z * 1 = -4 * 1 = -4$
+
+把這些偏微分拼起來，就得到了梯度
+
+$$
+\nabla f(x,y,z) = \left[ \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right]
+$$
+
+所以上述函數 f(x,y,z) 目前的梯度方向為 (-4,-4,3)。
+
+通常在反傳遞的一開始，我們就設定輸出節點 f 的梯度為 1.0 然後才開始反傳遞，然後才一層一層的反傳遞得到下列結果。
+
+* 倒數第0層
+    * f.grad = 1.0
+* 倒數第1層
+    * z.grad = q.value * f.grad = 3 * 1 = 3
+    * q.grad = z.value * f.grad = -4 * 1 = -4
+* 倒數第2層: 
+    * x.grad = z.grad * 1 = -4
+    * y.grad = z.grad * 1 = -4 
+
+## 自製梯度引擎
+
+一旦你理解了上述的反傳遞算法，就能自行設計一個梯度引擎。
+
+舉例而言，我們可以透過宣告一個 Value 類別，然後用下列程式碼，輕輕鬆鬆的就能計算出梯度，因為反傳遞的任務全都交給梯度引擎了
+
+```py
+from micrograd.engine import Value
+
+x = Value(-2.0)
+y = Value(5.0)
+z = Value(-4.0)
+
+q = x+y
+f = q*z
+
+print('====== forward ======')
+print('x=', x)
+print('y=', y)
+print('z=', z)
+print('q=', q)
+print('f=', f)
+
+print('====== backward ======')
+f.backward()
+print('x=', x)
+print('y=', y)
+print('z=', z)
+print('q=', q)
+print('f=', f)
+
+'''
+$ python ex0.py
+====== forward ======
+x= Value(data=-2.0, grad=0)
+y= Value(data=5.0, grad=0)
+z= Value(data=-4.0, grad=0)
+q= Value(data=3.0, grad=0)
+f= Value(data=-12.0, grad=0)
+====== backward ======
+x= Value(data=-2.0, grad=-4.0)
+y= Value(data=5.0, grad=-4.0)
+z= Value(data=-4.0, grad=3.0)
+q= Value(data=3.0, grad=-4.0)
+f= Value(data=-12.0, grad=1)
+'''
+```
+
+Karpathy 的 micrograd 專案，就是這樣一個梯度引擎，這個專案的 engine.py 模組只有 95 行，但卻實作出了和 Pytorch/Tensorflow 類似的梯度引擎功能，雖然速度慢上許多，但是觀念原理卻非常清楚。
+
+為了讓大家看得更清楚，我們將 micrograd 進一步簡化，只留下 `+, *` 等兩個運算後，列出原始碼如下：
+
+```py
+class Value: # 含有梯度的值節點
+    """ stores a single scalar value and its gradient """
+
+    def __init__(self, data, _children=(), _op=''):
+        self.data = data # 目前值
+        self.grad = 0 # 梯度預設為 0
+        # internal variables used for autograd graph construction
+        self._backward = lambda: None # 反傳遞函數
+        self._prev = set(_children) # 前面的網路節點
+        self._op = _op # the op that produced this node, for graphviz / debugging / etc
+
+    def __add__(self, other): # 加法的正向傳遞
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data + other.data, (self, other), '+')
+
+        def _backward(): # 加法的反向傳遞
+            self.grad += out.grad
+            other.grad += out.grad
+        out._backward = _backward
+
+        return out
+
+    def __mul__(self, other): # 乘法的正向傳遞
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data * other.data, (self, other), '*')
+
+        def _backward(): # 乘法的反向傳遞
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+        out._backward = _backward
+
+        return out
+
+    def backward(self):
+        # topological order all of the children in the graph
+        topo = []
+        visited = set()
+        def build_topo(v): # 建立網路拓譜結構
+            if v not in visited:
+                visited.add(v)
+                for child in v._prev:
+                    build_topo(child)
+                topo.append(v)
+        build_topo(self)
+
+        # go one variable at a time and apply the chain rule to get its gradient
+        self.grad = 1
+        for v in reversed(topo): # 反向排列
+            v._backward()
+
+    def __repr__(self): # 轉字串 -- https://www.educative.io/edpresso/what-is-the-repr-method-in-python
+        return f"Value(data={self.data}, grad={self.grad})"
+```
+
+您可以看到 Value 類別的乘法函數 `__mul__` 被重新定義了，除了計算正向傳遞的結果外，也加入了 `_backward` 這個反向傳遞函數放入輸出 `out._backward` 當中，
+
+
+```py
+    def __mul__(self, other): # 乘法的正向傳遞
+        other = other if isinstance(other, Value) else Value(other)
+        out = Value(self.data * other.data, (self, other), '*')
+
+        def _backward(): # 乘法的反向傳遞
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+        out._backward = _backward
+
+        return out
+```
+
+一旦我們呼叫 f.backward() 時，就會使用下列程式碼，先對變數進行拓譜排序，然後按照反向拓譜順序，進行反傳遞的梯度值計算。
+
+```py
+    def backward(self):
+        # topological order all of the children in the graph
+        topo = []
+        visited = set()
+        def build_topo(v): # 建立網路拓譜結構
+            if v not in visited:
+                visited.add(v)
+                for child in v._prev:
+                    build_topo(child)
+                topo.append(v)
+        build_topo(self)
+
+        # go one variable at a time and apply the chain rule to get its gradient
+        self.grad = 1
+        for v in reversed(topo): # 反向排列
+            v._backward()
+```
+
+於是我們就不需要一直去想《微積分的反傳遞公式》這些傷腦筋的問題了，因為這些問題全部都交給梯度引擎去處理就好了。
+
+我們只要負責寫出算式，然後呼叫反傳遞，就能得到梯度了！
+
+當然，真實的深度學習套件，絕對不會只有《加法和乘法》，另外像是次方，還有 relu 這樣的非線性函數，都是必要的，以下是 micrograd 中的 relu 與次方之定義。
+
+```py
+    def relu(self):
+        out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU')
+
+        def _backward():
+            self.grad += (out.data > 0) * out.grad # gx = 1 if f>0 else 0
+        out._backward = _backward
+
+        return out
+```
+
+由於覆蓋掉了 `+, +=` 等運算，於是 sum 函數也可以直接使用，因此在 micrograd 的 nn.py 中就可以定義出下列神經元模組
+
+
+```py
+class Neuron(Module):
+
+    def __init__(self, nin, nonlin=True):
+        self.w = [Value(random.uniform(-1,1)) for _ in range(nin)]
+        self.b = Value(0)
+        self.nonlin = nonlin
+
+    def __call__(self, x):
+        act = sum((wi*xi for wi,xi in zip(self.w, x)), self.b)
+        return act.relu() if self.nonlin else act
+
+    def parameters(self):
+        return self.w + [self.b]
+
+    def __repr__(self):
+        return f"{'ReLU' if self.nonlin else 'Linear'}Neuron({len(self.w)})"
+```
+
+接著就請大家仔細看看 [micrograd 專案](https://github.com/cccbook/py2gpt/tree/master/03a-MicroGrad) 吧！
+
+如果我們引入 numpy 套件，將多維陣列直接套用到 micrograd 的梯度引擎中，甚至可以做出《層》(Layer) 這樣的觀念，而現代的深度學習套件，幾乎都是《一層又一層》的堆疊方式，因此我們將 micrograd 進一步修改為 [macrograd 專案](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad) ，這樣就能夠用簡單的層次堆疊，建構出複雜的深度神經網路了。
+
+舉例而言，若要使用 macrograd 來建構一個多層感知器 (MLP)，學習如何辨認 MNIST 資料庫裡的手寫數字，可以用下列程式：
+
+```py
+from macrograd import Value
+
+from keras.datasets import mnist
+import keras
+import numpy as np
+
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+train_images = np.asarray(x_train, dtype=np.float32) / 255.0
+test_images = np.asarray(x_test, dtype=np.float32) / 255.0
+train_images = train_images.reshape(60000, 784)
+test_images = test_images.reshape(10000, 784)
+y_train = keras.utils.to_categorical(y_train)
+
+def calculate_loss(X, Y, W):
+    return -(1/X.shape[0])*np.sum(np.sum(Y*np.log(np.exp(np.matmul(X, W)) / np.sum(np.exp(np.matmul(X, W)), axis=1)[:, None]), axis=1))
+
+batch_size = 32
+steps = 20000
+# new initialized weights for gradient descent
+Wb = Value(np.random.randn(784, 10))
+for step in range(steps):
+    ri = np.random.permutation(train_images.shape[0])[:batch_size]
+    Xb, yb = Value(train_images[ri]), Value(y_train[ri])
+    y_predW = Xb.matmul(Wb)
+    probs = y_predW.softmax()
+    log_probs = probs.log()
+
+    zb = yb*log_probs
+
+    outb = zb.reduce_sum(axis=1)
+    finb = -outb.reduce_sum()  # cross entropy loss
+    finb.backward()
+    if step % 1000 == 0:
+        loss = calculate_loss(train_images, y_train, Wb.data)
+        print(f'loss in step {step} is {loss}')
+    Wb.data = Wb.data - 0.01*Wb.grad # update weights, 相當於 optimizer.step()
+    Wb.grad = 0
+
+loss = calculate_loss(train_images, y_train, Wb.data)
+print(f'loss in final step {step+1} is {loss}')
+
+'''
+$ python mnist.py
+loss in step 0 is 17.92461998035962
+loss in step 1000 is 0.6774682437270458
+loss in step 2000 is 0.5477999727070898
+loss in step 3000 is 0.4989018310540714
+loss in step 4000 is 0.44975912129728784
+loss in step 5000 is 0.4203744240123638
+loss in step 6000 is 0.411572470806632
+loss in step 7000 is 0.39024896870370307
+loss in step 8000 is 0.3769509563066923
+loss in step 9000 is 0.3768737910199006
+loss in step 10000 is 0.3587365915719602
+loss in step 11000 is 0.34737773487143964
+loss in step 12000 is 0.37459058392841504
+loss in step 13000 is 0.3411812984086028
+loss in step 14000 is 0.32203538914621826
+loss in step 15000 is 0.32873441998466774
+loss in step 16000 is 0.32793335403592927
+loss in step 17000 is 0.31231447428300846
+loss in step 18000 is 0.3133160779430901
+loss in step 19000 is 0.3550552459097412
+loss in final step 20000 is 0.31858205117532523
+'''
+```
+
+
