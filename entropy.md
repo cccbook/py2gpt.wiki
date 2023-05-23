@@ -1,5 +1,6 @@
 # Entropy (熵)
 
+* [Lecture 1: Entropy, convexity, and matrix scaling](https://homes.cs.washington.edu/~jrl/teaching/cse599swi16/notes/lecture1.pdf)
 * [信息熵基础](https://blog.csdn.net/u011529752/article/details/72897941)
 
 ## Entropy 是凸函數
