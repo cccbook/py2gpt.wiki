@@ -8,10 +8,10 @@
     * [專案:MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 4. [GPT](gpt)
     * [專案:MinGPT](https://github.com/cccbook/py2gpt/tree/master/04b-MinGpt)
-    * [專案:MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 
 ## 補充
 
+* [專案:MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
