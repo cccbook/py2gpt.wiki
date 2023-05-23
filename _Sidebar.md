@@ -17,6 +17,6 @@
 
 ## 未完成
 
-* [seq2seq 模型](seq2seq)
+* [Seq2seq 模型](seq2seq)
 * [損失函數](loss)
 * [Entropy的特性](entropy)
