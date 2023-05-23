@@ -1,5 +1,6 @@
 # Entropy (熵)
 
+* [Proof: Concavity of the Shannon entropy](https://statproofbook.github.io/P/ent-conc.html)
 * [Lecture 1: Entropy, convexity, and matrix scaling](https://homes.cs.washington.edu/~jrl/teaching/cse599swi16/notes/lecture1.pdf)
 * [信息熵基础](https://blog.csdn.net/u011529752/article/details/72897941)
 
