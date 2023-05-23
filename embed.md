@@ -12,9 +12,49 @@ CBOW把一個詞從詞窗剔除。在CBOW下給定n詞圍繞著詞w，word2vec�
 
 使用詞向量技術，我們可以把十萬維的 one-hot 向量，轉換成 300 維的向量，這對神經網路而言，可以減小模型大小，並且讓相似詞的距離變近，相當於先對詞彙做了一個 Clustering 的動作。
 
-這個技術提出之後，在 Python 社群當中被 gensim 等套件實作出來，
+這個技術提出之後，在 Python 社群當中被 gensim 等套件實作出來。舉例而言，我們可以用下列程式，載入事先建構好的詞向量，然後列出和指定詞相似的詞彙 ...
 
+```py
+import gensim.downloader
+model = gensim.downloader.load('glove-twitter-25')
 
+print(f"model.most_similar('twitter')={model.most_similar('twitter')}")
+print(f"model.most_similar('dog')={model.most_similar('dog')}")
+print(f"model.most_similar('mother')={model.most_similar('mother')}")
+print(f"model.most_similar('king')={model.most_similar('king')}")
+print(f"model.most_similar('push')={model.most_similar('push')}")
+print(f"model.most_similar(positive=['woman', 'king'], negative=['man'])={model.most_similar(positive=['woman', 'king'], negative=['man'])}")
+```
+
+執行結果
+
+```
+$ python pretrained.py
+[==================================================] 100.0% 104.8/104.8MB downloaded
+model.most_similar('twitter')=[('facebook', 0.9480050802230835), ('tweet', 0.9403423070907593), ('fb',
+0.9342359900474548), ('instagram', 0.9104824066162109), ('chat', 0.8964963555335999), ('hashtag', 0.8885936737060547), ('tweets', 0.8878158330917358), ('tl', 0.8778461217880249), ('link', 0.8778210878372192), ('internet', 0.8753897547721863)]
+model.most_similar('dog')=[('cat', 0.9590820074081421), ('dogs', 0.9244232177734375), ('horse', 0.9209403395652771), ('monkey', 0.9146843552589417), ('pig', 0.9116265177726746), ('kid', 0.902455747127533),
+('puppy', 0.9024085402488708), ('bear', 0.9013873934745789), ('pet', 0.8971227407455444), ('dirty', 0.8893660306930542)]
+model.most_similar('mother')=[('father', 0.9509677886962891), ('child', 0.937720537185669), ('daughter', 0.9361845254898071), ('friend', 0.929322361946106), ('sister', 0.9281293153762817), ('wife', 0.9274636507034302), ('woman', 0.9214695692062378), ('girl', 0.9200195074081421), ('mom', 0.9165931940078735),
+('dad', 0.9141176342964172)]
+model.most_similar('king')=[('prince', 0.93374103307724), ('queen', 0.920242190361023), ('aka', 0.9176921844482422), ('lady', 0.9163240194320679), ('jack', 0.9147355556488037), ("'s", 0.9066898822784424), ('stone', 0.898237407207489), ('mr.', 0.8919408917427063), ('the', 0.889343798160553), ('star', 0.8892088532447815)]
+model.most_similar('push')=[('carry', 0.9432512521743774), ('hold', 0.9204719662666321), ('step', 0.9168412685394287), ('handle', 0.9149768352508545), ('reach', 0.9070982336997986), ('take', 0.9024858474731445), ('able', 0.8978244066238403), ('moves', 0.8954479098320007), ('aim', 0.8929283022880554), ('pass', 0.8912724852561951)]
+model.most_similar(positive=['woman', 'king'], negative=['man'])=[('meets', 0.8841923475265503), ('prince', 0.832163393497467), ('queen', 0.8257461786270142), ('’s', 0.817409873008728), ('crow', 0.81349939
+1078949), ('hunter', 0.8131038546562195), ('father', 0.8115834593772888), ('soldier', 0.81113600730896), ('mercy', 0.8082393407821655), ('hero', 0.8082264065742493)]
+```
+
+## Embed 詞嵌入層
+
+```py
+class RNNLM(nn.Module):
+    # ...
+    def forward(self, x, h):
+        x = self.embed(x) # 詞嵌入層
+        out, h = self.rnn(x, h)
+        out = out.reshape(out.size(0)*out.size(1), out.size(2))
+        out = self.linear(out)
+        return out, h
+```
 
 
 
