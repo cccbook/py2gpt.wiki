@@ -14,5 +14,9 @@
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [Softmax的反傳遞公式](softmax)
 * [詞向量與 Embed 層](embed)
+
+## 未完成
+
+* [seq2seq 模型](seq2seq)
 * [損失函數](loss)
 * [Entropy的特性](entropy)
