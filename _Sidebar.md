@@ -16,4 +16,3 @@
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
 * [Embed 層](embed)
-* [Attention 注意力](attention)
