@@ -16,6 +16,8 @@ GPT（Generative Pre-trained Transformer）是由OpenAI開發的一種基於Tran
 
 3. GPT-3：於2020年6月發布，使用了1750億個參數。GPT-3是當時最大的語言模型，可用於多種自然語言處理任務，例如語言生成、語言理解等。GPT-3具有強大的通用性，可以完成許多不同的任務，而不需要進行任何特定任務的微調。它在自然語言生成方面的表現，甚至讓人感到模型似乎已經能夠理解語言的本質。
 
+4. GPT-4: 於2023年3月發布，使用一萬億個參數，訓練花費超過一億美元，能力比 GPT-3 更強大，而且能支援多模態 (除文字外，還包含影像，聲音等) 的輸入與輸出。
+
 隨著GPT系列模型的不斷發展，它們的參數量越來越大，表現也越來越出色，並且在各種自然語言處理任務上取得了極好的表現。
 
 ## GPT 模型
@@ -26,10 +28,21 @@ GPT 的訓練可以分為兩段，1. 預訓練 2. 微調。
 
 在預訓練階段，GPT 通過大規模的無監督學習從海量的文本數據中學習語言模型，從而使得模型能夠對語言的規律和潛在含義進行建模。預訓練階段中的模型是單向的，只能使用前面的單詞來預測下一個單詞。
 
+GPT1 使用 Transformer 的 Decoder 作為語言模型，同樣以 Multi-headed Self-Attention 為核心，其模型的數學公式如下：
+
+> $h_0 = U W_e + W_p$
+> 
+> $h_k = block(h_{k-1}) \;\; \forall i \in [1,n]$
+> 
+> $P(u) = softmax(h_n W_e^T)
+$
+
+以下是 GPT1 論文中的解說
+
 ![](./img/GPT1_3.1.png)
 
 
-在微調 (Fine-tune) 階段，GPT會進行《分類 (Classification) / 因果推理 (Entailment) / 相似度 (Similarity) / 多選 (Multiple Choice)》等微調訓練，然後再利用下列公式，將《微調與預訓練》兩者的損失函數融合為一。
+在微調 (Fine-tune) 階段，GPT會進行《分類 (Classification) / 因果推理 (Entailment) / 相似度 (Similarity) / 多選 (Multiple Choice)》等微調訓練，然後再利用下列公式，將《微調與預訓練》兩者的損失函數融合為一，以下是 GPT1 論文中的說明。
 
 ![](./img/GPT1_3.2.png)
 
@@ -53,7 +66,7 @@ GPT 是一種序列對序列 (seq2seq) 的技術，但以往 seq2seq 都是使�
 
 而 seq2seq 則是標準的將 Encoder/Decoder 用在轉換領域的技術，例如機器翻譯應用中，要將《英文翻譯成中文》，就可以採用 seq2seq 的 Encoder/Decoder 模型。
 
-2018 年開始， [Google 繼續發展 Attention 技術，Google 取了 Transformer 的 encoder 部分，修改後設計了 BERT 等模型，而 OpenAI 則取了 Decoder 部分，修改後發展出了 GPT 模型](https://aman.ai/primers/ai/autoregressive-vs-autoencoder-models/) ，其演化過程如下圖所示。
+2018 年開始， Google 繼續發展 Attention 技術，Google 取了 Transformer 的 encoder 部分，修改後設計了 BERT 等模型，而 OpenAI 則取了 Decoder 部分，修改後發展出了 GPT 模型，其演化過程如[下圖](https://aman.ai/primers/ai/autoregressive-vs-autoencoder-models/)所示。
 
 ![](./img/GptBertTree.jpg)
 
@@ -113,7 +126,7 @@ MinGPT / MicroGrad 的作者 Karpathy 曾經寫過下列文章，展示了 RNN �
 
 * [The Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/)
 
-Karpathy 用 RNN 做了一些實驗，發現若讓 RNN 學《莎士比亞小說》，然後 RNN 寫出來就會很像《莎士比亞小說》，同樣的，學 Linux 程式碼之後，RNN 就會寫很漂亮的 C 語言了。
+Karpathy 用 RNN 做了一些實驗，發現若讓 RNN 學《莎士比亞小說》，然後 RNN 寫出來就會很像《莎士比亞小說》，同樣的，學 LaTex 論文後，就會寫出看來很漂亮的論文，學 Linux 程式碼之後，RNN 就會寫很漂亮的 C 語言了。
 
 但是 RNN 的記憶，常常衰退的很快，因此後來發展出了像 LSTM/GRU 等 RNN 的變形，於是 RNN 的記憶就變得更好了。
 
@@ -121,7 +134,34 @@ Karpathy 用 RNN 做了一些實驗，發現若讓 RNN 學《莎士比亞小說�
 
 ## GPT
 
-在語言模型上，GPT 和 RNN 相同，主要都是預測下一個詞，以下是 minGPT 的模型部分程式碼
+在語言模型上，GPT 和 RNN 相同，主要都是預測下一個詞，不過 GPT 的輸入是一整排的詞，這些詞被embed 層轉換成《詞向量》之後，和《位置》被 embed 層轉換後的《位置向量》相加，然後才傳送到 transformer_block 去。
+
+在 minGPT 專案中，有個範例是讓 minGPT 去學習 0,1,2 這三個數字的排序，以下是該程式的片段
+
+```py
+class SortDataset(Dataset):
+    """ 
+    Dataset for the Sort problem. E.g. for problem length 6:
+    Input: 0 0 2 1 0 1 -> Output: 0 0 0 1 1 2
+    Which will feed into the transformer concatenated as:
+    input:  0 0 2 1 0 1 0 0 0 1 1
+    output: I I I I I 0 0 0 1 1 2
+    where I is "ignore", as the transformer is reading the input sequence
+    """
+```
+
+您可以看到該範例中 GPT 的輸入是一整排的 
+
+
+    input:  0 0 2 1 0 1 0 0 0 1 1
+    output: I I I I I 0 0 0 1 1 2
+
+其中的 I 是 ignore ，也就是不重要，不計分的項目，接著你看到後半部，會發現 output 總是領先 input 一個數字，這也就是 GPT 真正想要訓練的事情，就是讓模型學會《下一個詞》到底應該輸出甚麼？
+
+    input:  0 0 2 1 0 1 後半 0 0 0 1 1
+    output: I I I I I 0 後半 0 0 1 1 2
+
+理解了 GPT 的輸入與輸出之後，讓我們來看看 minGPT 模型的核心程式碼
 
 ```py
 class GPT(nn.Module):
@@ -288,6 +328,27 @@ $$
 上述公式的意思，就是用 Q (query) 去找出相關的 K (key)，然後再用這些 K (key) 取出對應的 V (value) 丟出去。
 
 但要注意的是，Q, K, V 的實作是 Linear 全連接層，所以其實是像相關係數那樣的，兩兩之間都有相關，於是會有 `W[q,k]` 這樣的二維權重參數。
+
+在 Attention / Transformer 機制被發展出來之後，研究者發現這個模型的效果超好，於是 Google 取了 Encoder 部分繼續發展出 BERT 等模型，而 OpenAI 則取了 Decoder 部分修改後發展出了 GPT 模型。
+
+我們甚至無法清楚的理解為何 Attention / Transformer 的效果這麼好 ...
+
+深度學習領域的研究人員，從簡單的神經網路開始，透過《直覺+實驗》，發現把 Sigmoid 改成 ReLU 後效果會更好，然後逐步引入了《CNN / RNN / LSTM / GRU / 殘差網路 / Attention / Transformer》等模型，持續地發現更新，更好，更強大的模型。
+
+於是人工智慧的發展，因為這些模型而開啟了一個全新的時代！
+
+如果你想更了解 GPT，請用 git clone 下載我們修改過的 minGPT 程式，像是 chargpt.py (以字元為單位，學習語言模型) / demo.py (學習排序) / generate.py (直接載入預訓練模型，開始文字接龍) 等等範例，這樣您才能對 GPT 的原理有更深一層的體會。
+
+* https://github.com/cccbook/py2gpt
+
+下載指令
+
+> git clone https://github.com/cccbook/py2gpt.git
+
+然後切換到 04a-MinGpt 去執行 chargpt.py/demo.py/generate.py 等程式，執行方法請參考下列說明文件。
+
+* https://github.com/cccbook/py2gpt/blob/master/04a-MinGpt/guide.md
+
 
 ## 參考文獻
 
