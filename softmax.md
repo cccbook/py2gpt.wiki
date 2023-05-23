@@ -51,16 +51,6 @@ num_error_softmax_input(y, x)= [ 0.31998185 -0.60918713  0.28953596]
 
 ```py
 def error_softmax_input(y, s):
-    """Return the sensitivity of cross-entropy cost to input of softmax.
-
-    :type y: ndarray
-    :param y: one-hot vector encoding correct class
-
-    :type s: ndarray
-    :param s: softmax vector
-
-    :returns: ndarray of size len(s)
-    """
     return s - y
 ```
 
