@@ -12,6 +12,7 @@
 
 * [專案:MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案:MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
+* [Softmax的反傳遞公式](softmax)
 * [損失函數](loss)
 * [詞向量](wordVector)
 * [Encoder-Decoder](encoderDecoder)
