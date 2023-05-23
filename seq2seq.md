@@ -1,3 +1,4 @@
 # seq2seq 序列對序列模型
 
+* [Sequence to Sequence Learning with Neural Networks (PDF)](https://arxiv.org/pdf/1409.3215.pdf)
 * [神經機器翻譯理論與實作: Google Translate的神奇武器- Seq2Seq (I)](https://ithelp.ithome.com.tw/articles/10273377)
