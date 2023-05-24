@@ -48,6 +48,8 @@ $$
 
 如果把上列定義寫為程式，那就會像下列的 diff 函數這樣 (只是我們沒辦法對 h 取無限小，所以就取一個很小的步伐值，在此設 h 為 0.001)
 
+* https://github.com/cccbook/py2gpt/blob/master/02-grad/01-diff/diff.py
+
 ```py
 h = 0.001
 
@@ -121,6 +123,7 @@ $$
 1. df(f, p, 0) 是 f 對 x 的偏微分
 2. df(f, p, 1) 是 f 對 y 的偏微分
 
+* https://github.com/cccbook/py2gpt/blob/master/02-grad/02-grad/grad.py
 
 ```py
 h = 0.01
@@ -172,6 +175,8 @@ grad(f)= [2.009999999999934, 6.009999999999849]
 
 只要能計算梯度，那麼要實作《梯度下降法》就很容易了，我們可以呼叫上述的梯度函數 grad(f, p) ，輕而易舉地設計出《梯度下降法》程式如下：
 
+* https://github.com/cccbook/py2gpt/blob/master/02a-NumGrad/gd.py
+
 ```py
 
 # 使用梯度下降法尋找函數最低點
@@ -193,6 +198,8 @@ def gradientDescendent(f, p0, step=0.009, max_loops=100000, dump_period=1000):
 ```
 
 然後讓我們測試看看，該算法是否能找到 $f(x,y) = (x-1)^2+(y-2)^2+(z-3)^2$ 的最低點 (答案應該是 x=1, y=2, z=3)。
+
+* https://github.com/cccbook/py2gpt/blob/master/02a-NumGrad/gdArray.py
 
 ```
 $ python gdArray.py
