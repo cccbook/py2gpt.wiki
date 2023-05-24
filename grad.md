@@ -227,7 +227,7 @@ $ python gdArray.py
 
 * https://github.com/cccbook/py2gpt/tree/master/02a-NumGrad
 
-## 梯度下降法的缺點
+## 簡易梯度下降法的缺點
 
 以上的《梯度下降法》，是採用計算 $\frac{f(x+h, y) - f(x, y)}{h}$, $\frac{f(x, y+h) - f(x, y)}{h}$ 這樣的方式，重複呼叫 f 幾次後達成的。
 
