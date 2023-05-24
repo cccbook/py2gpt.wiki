@@ -1,4 +1,4 @@
-## ChatGPT 背後的數學與程式
+## GPT 背後的數學與程式
 
 1. [簡介](introduction)
 2. [梯度下降法](grad)
@@ -12,9 +12,11 @@
 
 * [專案：MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
-* [Softmax的反傳遞公式](softmax)
-* [詞向量與 Embed 層](embed)
 * [損失函數](loss)
+* [Softmax 與 CrossEntropy](softmax)
+* [詞向量與 Embed 層](embed)
+* [Seq2seq 模型](seq2seq)
+
+## 未完成
+
 * [Entropy的特性](entropy)
-
-
