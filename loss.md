@@ -1,6 +1,10 @@
 # 損失函數 Loss -- Regression 與最小平方差
 
-神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類，1. Regression (回歸問題) 2. Classification (分類問題)。
+神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類：
+
+1. Regression (回歸問題)
+
+2. Classification (分類問題)
 
 第一種 Regression 回歸問題，輸出是一個實數 (浮點數)，像是：
 
