@@ -25,6 +25,8 @@
 
 最小平方法（Least Squares Method）是迴歸分析中常見的一種方法，用來求解回歸模型的參數。在求解參數時，通常使用的是最小平方法（Ordinary Least Squares, OLS）。
 
+![](./img/regression.png)
+
 最小平方法的基本思想是：將所有觀測點到回歸直線的距離平方和最小化，即：
 
 $$\min_{\theta} \sum_{i=1}^n (y_i - f(x_i;\theta))^2$$
