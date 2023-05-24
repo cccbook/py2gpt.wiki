@@ -276,14 +276,16 @@ class Neuron(Module):
 
 接著就請大家仔細看看 [micrograd 專案](https://github.com/cccbook/py2gpt/tree/master/03a-MicroGrad) 吧！
 
-如果我們引入 numpy 套件，將多維陣列直接套用到 micrograd 的梯度引擎中，甚至可以做出《層》(Layer) 這樣的觀念，而現代的深度學習套件，幾乎都是《一層又一層》的堆疊方式，因此我們將 micrograd 進一步修改為 [macrograd 專案](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad) ，這樣就能夠用簡單的層次堆疊，建構出複雜的深度神經網路了。
+如果我們引入 numpy 套件，將多維陣列直接套用到 micrograd 的梯度引擎中，甚至可以做出《層》(Layer) 這樣的觀念，而現代的深度學習套件，幾乎都是《一層又一層》的堆疊方式，這些層的輸入與輸出，通常都是 tensor (張量: 就是 n 維陣列)，因此 Google 的深度學習套件才會命名為 Tensorflow 。
+
+為了支援《層》的觀念與張量，我們複製了 [newcodevelop 改過的 micrograd 版本](https://github.com/newcodevelop/micrograd/) ， 並將 micrograd 改名為 [macrograd](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad) ，這樣就能夠用簡單的層次堆疊，建構出複雜的深度神經網路了。
 
 舉例而言，若要使用 macrograd 來建構一個多層感知器 (MLP)，學習如何辨認 MNIST 資料庫裡的手寫數字，可以用下列程式：
 
 * https://github.com/cccbook/py2gpt/blob/master/03b-MacroGrad/macrograd.py
 
 ```py
-from macrograd import Value
+from macrograd import Tensor
 
 from keras.datasets import mnist
 import keras
@@ -302,10 +304,10 @@ def calculate_loss(X, Y, W):
 batch_size = 32
 steps = 20000
 # new initialized weights for gradient descent
-Wb = Value(np.random.randn(784, 10))
+Wb = Tensor(np.random.randn(784, 10))
 for step in range(steps):
     ri = np.random.permutation(train_images.shape[0])[:batch_size]
-    Xb, yb = Value(train_images[ri]), Value(y_train[ri])
+    Xb, yb = Tensor(train_images[ri]), Tensor(y_train[ri])
     y_predW = Xb.matmul(Wb)
     probs = y_predW.softmax()
     log_probs = probs.log()
