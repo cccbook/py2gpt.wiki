@@ -51,7 +51,7 @@ $
 
 Karpathy 在 minGPT 裏，用 300 行左右的程式碼，實作了 GPT2 的模型核心，這也是我們接下來最主要的參考程式。
 
-GPT 是一種序列對序列 (seq2seq) 的技術，但以往 seq2seq 都是使用 RNN 模型 (包含 RNN/LSTM/GRU) 來預測下一個詞。
+GPT 是一種 [序列對序列 (seq2seq) 的技術](seq2seq)，但以往 seq2seq 都是使用 RNN 模型 (包含 RNN/LSTM/GRU) 來預測下一個詞。
 
 但在 2018 年 Google 的一篇革命性論文 Attention is all you need 出現後，大家發現使用 Attention/Transformer 的模型比使用 RNN 的模型更快又表現更好，於是 Attention/Transformer 就成了新一代 seq2seq 技術的主流。
 
