@@ -90,6 +90,8 @@ $$
 
 舉例而言，我們可以透過宣告一個 Value 類別，然後用下列程式碼，輕輕鬆鬆的就能計算出梯度，因為反傳遞的任務全都交給梯度引擎了
 
+* https://github.com/cccbook/py2gpt/blob/master/03-backprop/01-micrograd0/ex0.py
+
 ```py
 from micrograd.engine import Value
 
@@ -135,6 +137,8 @@ f= Value(data=-12.0, grad=1)
 Karpathy 的 micrograd 專案，就是這樣一個梯度引擎，這個專案的 engine.py 模組只有 95 行，但卻實作出了和 Pytorch/Tensorflow 類似的梯度引擎功能，雖然速度慢上許多，但是觀念原理卻非常清楚。
 
 為了讓大家看得更清楚，我們將 micrograd 進一步簡化，只留下 `+, *` 等兩個運算後，列出原始碼如下：
+
+* https://github.com/cccbook/py2gpt/blob/master/03-backprop/01-micrograd0/micrograd/engine.py
 
 ```py
 class Value: # 含有梯度的值節點
@@ -234,6 +238,8 @@ class Value: # 含有梯度的值節點
 
 當然，真實的深度學習套件，絕對不會只有《加法和乘法》，另外像是次方，還有 relu 這樣的非線性函數，都是必要的，以下是 micrograd 中的 relu 與次方之定義。
 
+* https://github.com/cccbook/py2gpt/blob/master/03a-MicroGrad/micrograd/engine.py
+
 ```py
     def relu(self):
         out = Value(0 if self.data < 0 else self.data, (self,), 'ReLU')
@@ -247,6 +253,7 @@ class Value: # 含有梯度的值節點
 
 由於覆蓋掉了 `+, +=` 等運算，於是 sum 函數也可以直接使用，因此在 micrograd 的 nn.py 中就可以定義出下列神經元模組
 
+* https://github.com/cccbook/py2gpt/blob/master/03a-MicroGrad/micrograd/nn.py
 
 ```py
 class Neuron(Module):
@@ -272,6 +279,8 @@ class Neuron(Module):
 如果我們引入 numpy 套件，將多維陣列直接套用到 micrograd 的梯度引擎中，甚至可以做出《層》(Layer) 這樣的觀念，而現代的深度學習套件，幾乎都是《一層又一層》的堆疊方式，因此我們將 micrograd 進一步修改為 [macrograd 專案](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad) ，這樣就能夠用簡單的層次堆疊，建構出複雜的深度神經網路了。
 
 舉例而言，若要使用 macrograd 來建構一個多層感知器 (MLP)，學習如何辨認 MNIST 資料庫裡的手寫數字，可以用下列程式：
+
+* https://github.com/cccbook/py2gpt/blob/master/03b-MacroGrad/macrograd.py
 
 ```py
 from macrograd import Value
