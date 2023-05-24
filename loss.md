@@ -1,9 +1,8 @@
-# 損失函數 Loss -- Regression 與最小平方差
+# 損失函數 Loss
 
 神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類：
 
 1. Regression (回歸問題)
-
 2. Classification (分類問題)
 
 第一種 Regression 回歸問題，輸出是一個實數 (浮點數)，像是：
@@ -22,7 +21,7 @@
 
 而對於 Regression (回歸問題)，我們將在本文中說明，如何使用最小平方法當損失函數 ...
 
-## Regression 問題最小平方法的反傳遞公式
+## Regression 與最小平方差
 
 最小平方法（Least Squares Method）是迴歸分析中常見的一種方法，用來求解回歸模型的參數。在求解參數時，通常使用的是最小平方法（Ordinary Least Squares, OLS）。
 
