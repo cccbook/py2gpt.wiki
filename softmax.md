@@ -1,7 +1,9 @@
 # 分類問題以 CrossEntropy + Softmax 作為損失函數，其反傳遞公式如何計算
 
+神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類：
 
-神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類，1. Regression (回歸問題) 2. Classification (分類問題)。
+1. Regression (回歸問題)
+2. Classification (分類問題)
 
 第一種 Regression 回歸問題，輸出是一個實數 (浮點數)，像是：
 
