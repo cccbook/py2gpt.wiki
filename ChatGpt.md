@@ -19,5 +19,6 @@ Karpathy 在 [Microsoft Developer](https://www.youtube.com/@MicrosoftDeveloper) 
 
 其中的前兩種方式 (1,2)，在 GPT1 的論文裡就有提到，但是後兩種方式 (3,4) 則是 GPT3 之後才引入的 ...
 
+![](./img/GPT.png)
 
 
