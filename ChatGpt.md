@@ -8,7 +8,7 @@ Karpathy 在 [Microsoft Developer](https://www.youtube.com/@MicrosoftDeveloper) 
 
 * [State of GPT | BRK216HFS](https://www.youtube.com/watch?v=bZQun8Y4L2A)
 
-![](./img/ChatGptKarpathyTalk.png)
+![](./img/ChatGptKarpathyTalk.jpg)
 
 根據上圖，ChatGPT 使用了下列方式
 
