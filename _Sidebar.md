@@ -7,7 +7,7 @@
     * [專案：MicroGrad](https://github.com/cccbook/py2gpt/tree/master/03a-MicroGrad)
 4. [GPT](gpt)
     * [專案：MinGPT](https://github.com/cccbook/py2gpt/tree/master/04b-MinGpt)
-5. [ChatGPT](ChatGpt)
+5. [ChatGPT](chatGpt)
 
 ## 補充
 
