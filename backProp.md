@@ -41,9 +41,9 @@ $\frac{\partial(f)}{\partial(q)}=z$
 
 然後對於加法，我們知道進行偏微分時，其梯度的計算方式為：
 
-$\frac{\partial(q)}{\partial(x)}=y$
+$\frac{\partial(q)}{\partial(x)}=1$
 
-$\frac{\partial(q)}{\partial(y)}=x$
+$\frac{\partial(q)}{\partial(y)}=1$
 
 於是透過鏈鎖規則，我們可以知道
 
