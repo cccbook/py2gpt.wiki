@@ -1,3 +1,4 @@
 # 影片
 
-* [The math behind Attention: Keys, Queries, and Values matrices](https://www.youtube.com/watch?v=UPtG_38Oq8o)
+* https://www.youtube.com/@SerranoAcademy/videos
+  * [The math behind Attention: Keys, Queries, and Values matrices](https:www.youtube.com/watch?v=UPtG_38Oq8o)
