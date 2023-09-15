@@ -17,4 +17,4 @@
 * [Softmax 與 CrossEntropy](softmax)
 * [詞向量與 Embed 層](embed)
 * [Seq2seq 模型](seq2seq)
-* [影片](video)
+* [參考](video)
