@@ -1,4 +1,8 @@
-# 影片
+## 書籍
+
+* [一站式 LLM底层技术原理入门指南](https://s3tlxskbq3.feishu.cn/docx/NyPqdCKraoXz9gxNVCfcIFdnnAc)
+
+## 影片
 
 https://www.youtube.com/@SerranoAcademy/videos
 
