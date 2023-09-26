@@ -56,3 +56,8 @@ LLM 正處於人類知識的邊界
 但正因為困難
 
 才更值得研究 ...
+
+
+## 參考
+
+* [The illustrated guide to a Ph.D.](https://matt.might.net/articles/phd-school-in-pictures/?fbclid=IwAR2cltRJK0OdBxSLc8IhnvRARP6BAqv1ayADcvpCx3b1GXdxDSwy-cY4v0Q)
