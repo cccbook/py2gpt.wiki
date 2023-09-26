@@ -1,3 +1,7 @@
+## 我的想法
+
+* [LLM 的大海賊時代](TheOnePieceInLLM)
+
 ## 書籍
 
 * [一站式 LLM底层技术原理入门指南](https://s3tlxskbq3.feishu.cn/docx/NyPqdCKraoXz9gxNVCfcIFdnnAc)
