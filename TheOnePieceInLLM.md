@@ -61,3 +61,4 @@ LLM 正處於人類知識的邊界
 ## 參考
 
 * [The illustrated guide to a Ph.D.](https://matt.might.net/articles/phd-school-in-pictures/?fbclid=IwAR2cltRJK0OdBxSLc8IhnvRARP6BAqv1ayADcvpCx3b1GXdxDSwy-cY4v0Q)
+* [GPT 背後的數學與程式](https://github.com/cccbook/py2gpt/wiki)
