@@ -24,7 +24,7 @@
 
 ...
 
-我想，現在反而是 AI 的大海賊時代
+ChatGPT 開啟了 AI 的大海賊時代
 
 因為對於 AI/LLM/Transformer/GPT
 
