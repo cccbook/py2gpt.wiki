@@ -18,7 +18,9 @@ Manifold Hypothesis 假設現實世界中，許多高維數據集實際上位於
     * [AutoEncoder (二)- RNN/LSTM、Seq2Seq、Attention](https://medium.com/ml-note/autoencoder-%E4%BA%8C-rnn-lstm-seq2seq-attention-226bc239dfea)
     * [AutoEncoder (三)- Self Attention、Transformer](https://medium.com/ml-note/autoencoder-%E4%B8%89-self-attention-transformer-c37f719d222)
 
+於是，世界上的物體就可以用固定維度的向量 (例如 700 維) 來表示，這個觀點繼續延伸下去，就有了類似下列這樣的文章
 
+* [压缩即智能：为什么 ChatGPT 拥有智能？](https://zhuanlan.zhihu.com/p/634194171)
 
 
 
