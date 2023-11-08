@@ -15,6 +15,7 @@
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
 * [Manifold 假說](manifoldHypothesis)
+* [向量資料庫](vectorDatabase)
 * [Softmax 與 CrossEntropy](softmax)
 * [詞向量與 Embed 層](embed)
 * [Seq2seq 模型](seq2seq)
