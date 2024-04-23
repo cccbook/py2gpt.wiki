@@ -19,4 +19,5 @@
 * [Softmax 與 CrossEntropy](softmax)
 * [詞向量與 Embed 層](embed)
 * [Seq2seq 模型](seq2seq)
+* [智慧突然湧現？](emerging)
 * [參考](video)
