@@ -7,6 +7,7 @@
 3. [反傳遞算法](backProp)
     * [專案：MicroGrad](https://github.com/cccbook/py2gpt/tree/master/03a-MicroGrad)
 4. [GPT](gpt)
+    * [RNN 循環神經網路](rnn)
     * [專案：MinGPT](https://github.com/cccbook/py2gpt/tree/master/04b-MinGpt)
 5. [ChatGPT](chatGpt)
 
