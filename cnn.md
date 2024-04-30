@@ -28,9 +28,14 @@ class Net(nn.Module):
 
 ![](./img/CNN1.png)
 
+如果你想進一步理解這類網路，可以參考 Karpathy 的 ConvNetJS ，該專案用 JavaScript 實作了一個網頁版的卷積神經網路，並且將所有的中間層都顯示出來
+
+透過觀察 ConvNetJS ，你可能會對 CNN 卷積神經網路有更進一步的理解
+
+* [ConvNetJS](https://cs.stanford.edu/people/karpathy/convnetjs/)
+    * [MNIST 手寫數字辨識](https://cs.stanford.edu/people/karpathy/convnetjs/demo/mnist.html)
 
 
-如果你想進一步理解這類網路，
 
 
 * []()
