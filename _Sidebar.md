@@ -21,4 +21,5 @@
 * [詞向量與 Embed 層](embed)
 * [Seq2seq 模型](seq2seq)
 * [智慧突然湧現？](emerging)
+* [卷積神經網路CNN](cnn)
 * [參考](video)
