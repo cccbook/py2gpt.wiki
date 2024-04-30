@@ -29,10 +29,13 @@ $$
 
 這個小小的改動，讓神經網路的可以連接很多層卻還能正確學習，於是導致了《深度學習》這個名詞的出現 ...
 
-後來，為了避免 x<0 的時候梯度消失，又出現了 Leaky ReLU / ELU / GELU 等 ReLU 的變形函數，如下圖所示
+## 延伸
 
-![](https://geek.digiasset.org/pages/mathbasic/function-relu-silent-moon-cold-gelu_-sof_21Mar05214438987767/images/function-relu-silent-moon-cold-gelu_-sof_21Mar05214441038125_1.jpeg)
+後來，為了避免 x<0 的時候梯度消失，又出現了 Leaky ReLU / ELU / GELU 等 ReLU 的變形函數
 
+請參考
+
+* [Activation Functions](https://vinija.ai/concepts/activation/)
 
 
 
