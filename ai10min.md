@@ -30,7 +30,9 @@ Karpathy 的 micrograd 專案用非常精簡的程式碼，實作了一個梯度
 
 
 
+## 參考文獻
 
+* [A Neural Probabilistic Language Model](), Yoshua Bengio et. al.
 
 
 
