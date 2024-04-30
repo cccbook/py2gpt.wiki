@@ -10,6 +10,8 @@
     * [RNN 循環神經網路](rnn)
     * [專案：MinGPT](https://github.com/cccbook/py2gpt/tree/master/04b-MinGpt)
 5. [ChatGPT](chatGpt)
+    * [專案：llama2.c](https://github.com/karpathy/llama2.c)
+    * [專案：llm.c](https://github.com/karpathy/llm.c)
 
 ## 補充
 
