@@ -1,6 +1,7 @@
 ## GPT 背後的數學與程式
 
 1. [簡介](introduction)
+    * [十分鐘看懂現代AI](ai10min)    
 2. [梯度下降法](grad)
     * [專案：NumGrad](https://github.com/cccbook/py2gpt/tree/master/02a-NumGrad)
 3. [反傳遞算法](backProp)
@@ -11,7 +12,6 @@
 
 ## 補充
 
-* [十分鐘看懂現代AI](ai10min)
 * [專案：MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
