@@ -47,7 +47,7 @@ Karpathy 的實驗顯示 RNN/LSTM 可以學會寫文章，包含寫《莎士比�
 
 2018 年，Google 在 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 這篇文章中提出了 Transformer 模型 (Encoder-Decoder)，造成了革命性的進展，後來 OpenAI 擷取 Transformer 的一半 (只有 Decoder)， 創建了 GPT。
 
-但是 GPT 雖然很厲害，可是卻不好用，因為使用者必須下達很精確的問句，才能得到夠好的回答，於是後來 OpenAI 為 GPT 在包裝了一層，透過該層將人類語句轉換成 GPT 聽得懂精確輸入，才創造出 2022 年令人震驚的 ChatGPT
+GPT 雖然很厲害，可是卻不好用，因為使用者必須下達很精確的問句，才能得到夠好的回答，於是後來 OpenAI 為 GPT 在包裝了一層，透過該層將人類語句轉換成 GPT 聽得懂精確輸入，才創造出 2022 年令人震驚的 ChatGPT
 
 如果你想了解 GPT 的原理，可以參考下列文章
 
