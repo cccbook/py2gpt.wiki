@@ -19,7 +19,7 @@ Embed層是深度學習中一種常用的層，它主要用於將高維度的稀
 
 但是 Embed 層和 Linear 層不同， Embed 層的輸入是詞彙的代號 (ID)，但是 Linear 層的輸入則是向量。
 
-* [[Is embedding layer different from linear layer](https://discuss.pytorch.org/t/is-embedding-layer-different-from-linear-layer/162069)](https://discuss.pytorch.org/t/is-embedding-layer-different-from-linear-layer/162069)
+* [Is embedding layer different from linear layer](https://discuss.pytorch.org/t/is-embedding-layer-different-from-linear-layer/162069)
 
 筆者註：我猜測 Embed 層可能會把 ID 轉為 one-hot 表示法，然後再用一個 Linear 層將 one-hot 轉為 embed ...
 
