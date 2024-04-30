@@ -58,3 +58,8 @@ GPT 雖然很厲害，可是卻不好用，因為使用者必須下達很精確�
 * https://github.com/karpathy/minGPT
 * https://github.com/karpathy/llama2.c
 * https://github.com/karpathy/llm.c
+
+## 文獻
+
+* [本文臉書貼文](https://www.facebook.com/ccckmit/posts/pfbid035pvaDDEodDRVCzsAkoVeKNwVmZfWZ6D6gYU9sEoG4WQsmHfKioqNvKMb8cYuceGkl)
+* [AI教材臉書貼文](https://www.facebook.com/ccckmit/posts/pfbid0ZAz5d143CNZ9wTvVmVkH4HKGnoSuW1AnBpuz3Xf9Dy5QTUEHm7Dw8u1KsvCqyDUJl)
