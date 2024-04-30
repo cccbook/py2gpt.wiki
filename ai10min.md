@@ -58,10 +58,3 @@ Karpathy 的實驗顯示 RNN/LSTM 可以學會寫文章，包含寫《莎士比�
 * https://github.com/karpathy/minGPT
 * https://github.com/karpathy/llama2.c
 * https://github.com/karpathy/llm.c
-
-## 參考文獻
-
-* [A Neural Probabilistic Language Model](), Yoshua Bengio et. al.
-
-
-
