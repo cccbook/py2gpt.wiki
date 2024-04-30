@@ -39,10 +39,25 @@ Geoffrey Hinton 在 1986 年和他的老師一起《重新發明》了反傳遞�
 
 Karpathy 的實驗顯示 RNN/LSTM 可以學會寫文章，包含寫《莎士比亞小說/維基百科/論文/C語言程式》等等 ...
 
-後來在 [詞向量](word2vector) 的觀念出現之後，神經網路的研究者發現，只要加入一個 [embed 層](embed) ，就能將詞彙轉換成向量，完美的將詞向量的觀念融入到神經網路當中。
+後來在 2014 年 Google 提出 [詞向量](word2vector) 的觀念之後，發現使用向量表示詞彙，對自然語言理解有很大幫助。
 
+在 PyTorch/Tensorflow 這些神經網路套件出現之後，程式中只要加入一個 [embed 層](embed) ，就能將詞彙轉換成向量
 
+這種方式完美的將詞向量的觀念融入到神經網路當中
 
+2018 年，Google 在 [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 這篇文章中提出了 Transformer 模型 (Encoder-Decoder)，造成了革命性的進展，後來 OpenAI 擷取 Transformer 的一半 (只有 Decoder)， 創建了 GPT。
+
+但是 GPT 雖然很厲害，可是卻不好用，因為使用者必須下達很精確的問句，才能得到夠好的回答，於是後來 OpenAI 為 GPT 在包裝了一層，透過該層將人類語句轉換成 GPT 聽得懂精確輸入，才創造出 2022 年令人震驚的 ChatGPT
+
+如果你想了解 GPT 的原理，可以參考下列文章
+
+* [GPT (Generative Pre-trained Transformer)](https://github.com/cccbook/py2gpt/wiki/gpt)
+
+然後如果你想進一步深入 GPT，可以閱讀 Karpathy 的下列程式專案
+
+* https://github.com/karpathy/minGPT
+* https://github.com/karpathy/llama2.c
+* https://github.com/karpathy/llm.c
 
 ## 參考文獻
 
