@@ -12,3 +12,11 @@ $$
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logistic-curve.svg/480px-Logistic-curve.svg.png)
 
+但是像 Sigmoid / Tanh 這類的函數，由於左右的斜率都很小，只有中間區域斜率稍大，這會造成神經網路經常落入《梯度消失》的窘境
+
+後來在新一代的神經網路，也就是《深度學習》技術當中，通常會用 ReLU 這類非線性函數取代 Sigmoid， ReLU 的公式和圖形如下
+
+
+$$
+f(x)={\begin{cases}x&{\mbox{if }}x>0\\\lambda x&{\mbox{if }}x\leq 0\end{cases}}
+$$
