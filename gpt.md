@@ -72,7 +72,7 @@ GPT 是一種 [序列對序列 (seq2seq) 的技術](seq2seq)，但以往 seq2seq
 
 要了解 Transformer / GPT 這些技術之前，我們最好先了解一下同樣用在 seq2seq 技術上的 RNN 語言模型。
 
-## RNN Language Model
+## RNN 循環神經網路
 
 學過《數位電路/數位邏輯》的人，應該還記得《循序電路 (Sequential Logic) / 組合電路(Combinatorial Logic)》 這樣的區分。
 
