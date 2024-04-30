@@ -11,6 +11,7 @@
 
 ## 補充
 
+* [十分鐘看懂現代AI](ai10min)
 * [專案：MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
