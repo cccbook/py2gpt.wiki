@@ -18,11 +18,8 @@ $$
 
 
 $$
-{\displaystyle f(x)={\begin{cases}x&{\mbox{if }}x>0\\\ \lambda x&{\mbox{if }}x\leq 0\end{cases}}}
+{\displaystyle f(x)={\begin{cases}x&{\mbox{if }}x>0\\\ 0&{\mbox{if }}x\leq 0\end{cases}}}
 $$
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Ramp_function.svg/488px-Ramp_function.svg.png)
 
-$$
-{\displaystyle f(x)={\begin{cases}x&{\mbox{if }}x>0\\\lambda x&{\mbox{if }}x\leq 0\end{cases}}}
-$$
