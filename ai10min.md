@@ -27,7 +27,19 @@ Geoffrey Hinton 在 1986 年和他的老師一起《重新發明》了反傳遞�
 
 2018 年，圖靈獎頒獎給 Geoffrey Hinton, Yan LeCun, Yoshua Bengio 等三人，這是圖靈獎首次頒獎給《神經網路領域的研究者》 (也是到目前為止唯一的一次)。
 
+神經網路不只可以用在影像辨識，也可以用在自然語言領域，例如 RNN 循環神經網路 (Recurrent neural network) 就能用來學習如何寫文章
 
+* [RNN 循環神經網路](rnn)
+
+但是 RNN 表現不夠好，於是有人提出具有長期記憶的網路稱為 LSTM (Long short-term memory)
+
+於是這類網路開始展現出令人驚訝的語言學習能力，像是 Karpathy 就在做了一些 RNN/LSTM 實驗後，寫了下列文章
+
+* [The Unreasonable Effectiveness of Recurrent Neural Networks](http://karpathy.github.io/2015/05/21/rnn-effectiveness/)
+
+Karpathy 的實驗顯示 RNN/LSTM 可以學會寫文章，包含寫《莎士比亞小說/維基百科/論文/C語言程式》等等 ...
+
+後來在 [詞向量](word2vector) 的觀念出現之後，神經網路的研究者發現，只要加入一個 [embed 層](embed) ，就能將詞彙轉換成向量，完美的將詞向量的觀念融入到神經網路當中。
 
 
 
