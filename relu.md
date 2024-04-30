@@ -18,5 +18,5 @@ $$
 
 
 $$
-f(x)={\begin{cases}x&{\mbox{if }}x>0\\\lambda x&{\mbox{if }}x\leq 0\end{cases}}
+f(x)={\begin{cases}x&{\mbox{if }}x>0\\0&{\mbox{if }}x\leq 0\end{cases}}
 $$
