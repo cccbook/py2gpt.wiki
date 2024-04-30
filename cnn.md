@@ -35,7 +35,3 @@ class Net(nn.Module):
 * [ConvNetJS](https://cs.stanford.edu/people/karpathy/convnetjs/)
     * [MNIST 手寫數字辨識](https://cs.stanford.edu/people/karpathy/convnetjs/demo/mnist.html)
 
-
-
-
-* []()
