@@ -6,7 +6,9 @@
 
 傳統神經網路的非線性層，通常用 Sigmoid 函數，其圖形與公式如下
 
-$\sigma (x)={\frac {1}{1+e^{-x}}}$
+$$
+\sigma (x)={\frac {1}{1+e^{-x}}}
+$$
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Logistic-curve.svg/480px-Logistic-curve.svg.png)
 
