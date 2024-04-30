@@ -17,6 +17,7 @@ AI 的最核心觀念是優化 (Optimization) ， 優化的目標是損失函數
 Karpathy 的 micrograd 專案用非常精簡的程式碼，實作了一個梯度引擎，請參考下列文章
 
 * [反傳遞演算法](https://github.com/cccbook/py2gpt/wiki/backProp)
+    * [micrograd 的梯度引擎](https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py)
 
 2018 年圖靈獎得主 Hinton 在 1986 年和他的老師一起《重新發明》了反傳遞演算法，讓神經網路的計算快上很多，奠定了現代 AI 的基礎，這個算法一直用到現在，仍然是 AI 當中最重要的算法。
 
