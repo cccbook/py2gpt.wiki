@@ -1,6 +1,7 @@
 ## GPT 背後的數學與程式
 
 1. [簡介](introduction)
+    * [十分鐘看懂現代AI](ai10min)    
 2. [梯度下降法](grad)
     * [專案：NumGrad](https://github.com/cccbook/py2gpt/tree/master/02a-NumGrad)
 3. [反傳遞算法](backProp)
@@ -11,10 +12,15 @@
 
 ## 補充
 
-* [十分鐘看懂現代AI](ai10min)
 * [專案：MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
+* [Manifold 假說](manifoldHypothesis)
+* [向量資料庫](vectorDatabase)
 * [Softmax 與 CrossEntropy](softmax)
-* [詞向量與 Embed 層](embed)
+* [詞向量](word2vector)
+* [Embed 層](embed)
 * [Seq2seq 模型](seq2seq)
+* [智慧突然湧現？](emerging)
+* [卷積神經網路CNN](cnn)
+* [參考](video)
