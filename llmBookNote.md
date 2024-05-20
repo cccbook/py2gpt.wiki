@@ -67,6 +67,12 @@ OpenAI 前首席科学家 Ilya Sutskever 在公开采访中指出大规模预训
 
 ## 第八章 人类对齐
 
+在大语言模型的学习过程中，如何确保大语言模型的行为与人类价值观、人类真实意图和社会伦理相一致成为了一个关键研究问题，通常称这一研究问题为人类对齐（Human Alignment）
+
+![](./img/LlmBookHumanAlignment1.png)
+
+![](./img/LlmBookHumanAlignmentFlow.png)
+
 ## 第九章 解码与部署
 
 ## 第十章 提示学习
