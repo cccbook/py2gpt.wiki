@@ -27,4 +27,4 @@
 * [智慧突然湧現？](emerging)
 * [卷積神經網路CNN](cnn)
 * [從Sigmoid到ReLU](relu)
-* [參考](video)
+* [參考](reference)
