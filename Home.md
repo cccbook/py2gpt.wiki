@@ -7,8 +7,12 @@
 3. [反傳遞算法](backProp)
     * [專案：MicroGrad](https://github.com/cccbook/py2gpt/tree/master/03a-MicroGrad)
 4. [GPT](gpt)
+    * [RNN 循環神經網路](rnn)
     * [專案：MinGPT](https://github.com/cccbook/py2gpt/tree/master/04b-MinGpt)
 5. [ChatGPT](chatGpt)
+    * [大語言模型](llm)
+    * [專案：llama2.c](https://github.com/karpathy/llama2.c)
+    * [專案：llm.c](https://github.com/karpathy/llm.c)
 
 ## 補充
 
@@ -23,4 +27,5 @@
 * [Seq2seq 模型](seq2seq)
 * [智慧突然湧現？](emerging)
 * [卷積神經網路CNN](cnn)
-* [參考](video)
+* [從Sigmoid到ReLU](relu)
+* [參考](reference)
