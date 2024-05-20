@@ -1,5 +1,6 @@
+# 大語言模型 -- 閱讀筆記
 
-
+* [github 電子書：大語言模型](https://github.com/LLMBook-zh/LLMBook-zh.github.io)
 
 ## 第一章
 
