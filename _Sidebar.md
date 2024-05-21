@@ -29,4 +29,5 @@
 * [智慧突然湧現？](emerging)
 * [卷積神經網路CNN](cnn)
 * [從Sigmoid到ReLU](relu)
+* [BPE分詞](bpe)
 * [參考](reference)
