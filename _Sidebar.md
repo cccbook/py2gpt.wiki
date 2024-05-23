@@ -14,6 +14,7 @@
     * [專案：llm.c](https://github.com/karpathy/llm.c)
     * [專案：llama2.c](https://github.com/karpathy/llama2.c)
     * [llama3](llama3)
+    * [提示工程學](prompt)
 
 ## 補充
 
