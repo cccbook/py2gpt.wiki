@@ -4,6 +4,7 @@
 
 * https://github.com/LLMBook-zh/LLMBook-zh.github.io
 * [一站式 LLM底层技术原理入门指南](https://s3tlxskbq3.feishu.cn/docx/NyPqdCKraoXz9gxNVCfcIFdnnAc)
+* [Generative AI Handbook: A Roadmap for Learning Resources](https://genai-handbook.github.io/#)
 
 ## 我的想法
 
