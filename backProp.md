@@ -15,12 +15,31 @@
 
 這樣當參數數量 n 很大的時候，梯度的計算就會變得很慢，因此我們必須想辦法加快《梯度的計算速度》。
 
+
+
 這就是為何需要《反傳遞算法》的原因了！
 
 ## 從函數的觀點看反傳遞
 
+
+反傳遞是根據鏈鎖規則的公式，所謂的鏈鎖規則，就是：
+
 ```py
-a = p(x,y,...)
+a = p(...,x,y,....)
+f = q(...,a,...)
+```
+
+那麼就有下列鏈鎖法則
+
+$$
+\frac{\partial f}{\partial x} = \frac{\partial f}{\partial a} \frac{\partial a}{\partial x} = q'(...,a,...) p'(...,x,y,...) 
+$$
+
+
+如果該網路有更多層，例如像下列程式
+
+```py
+a = p(...,x,y,....)
 b = q(...,a, ...)
 f = r(...,b,....)
 ```
@@ -28,8 +47,12 @@ f = r(...,b,....)
 這樣的話，根據鏈鎖規則，可以得到
 
 $$
-\frac{\partial f}{\partial x} = \frac{\partial f}{\partial b} \frac{\partial b}{\partial a} \frac{\partial a}{\partial x} = r' q' p'
+\frac{\partial f}{\partial x} = \frac{\partial f}{\partial b} \frac{\partial b}{\partial a} \frac{\partial a}{\partial x} =  r'(...,b,...) q'(...,a,...) p'(...,x,y,...) 
 $$
+
+在計算梯度的時候，我們可以進行一次正向傳遞計算，算出 a,b,f 等等變數值。
+
+然後再進行一次反向傳遞計算，算出各變數的梯度值 ( $\frac{\partial f}{\partial b}$ ， $\frac{\partial f}{\partial a}$ ， $\frac{\partial f}{\partial x}$ ，  $\frac{\partial f}{\partial y}$ )
 
 ## 計算圖
 
