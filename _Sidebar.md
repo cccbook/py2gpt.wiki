@@ -21,6 +21,7 @@
 * [專案：MacroGrad](https://github.com/cccbook/py2gpt/tree/master/03b-MacroGrad)
 * [專案：MinRNN](https://github.com/cccbook/py2gpt/tree/master/04a-MinRnn)
 * [損失函數](loss)
+* [幻覺](hallucination)
 * [Manifold 假說](manifoldHypothesis)
 * [向量資料庫](vectorDatabase)
 * [Softmax 與 CrossEntropy](softmax)
