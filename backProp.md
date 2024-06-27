@@ -17,6 +17,20 @@
 
 這就是為何需要《反傳遞算法》的原因了！
 
+## 從函數的觀點看反傳遞
+
+```py
+a = p(x,y,...)
+b = q(...,a, ...)
+f = r(...,b,....)
+```
+
+這樣的話，根據鏈鎖規則，可以得到
+
+$$
+\frac{\partial f}{\partial x} = \frac{\partial f}{\partial b} \frac{\partial b}{\partial a} \frac{\partial a}{\partial x} = r' q' p'
+$$
+
 ## 計算圖
 
 一個函數，我們通常可以分解成一連串的《加減乘除》運算，然後繪製成計算圖。
