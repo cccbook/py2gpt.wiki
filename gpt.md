@@ -1,5 +1,7 @@
 # GPT (Generative Pre-trained Transformer)
 
+參考: https://songhuiming.github.io/pages/2023/05/28/gpt-1-gpt-2-gpt-3-instructgpt-chatgpt-and-gpt-4-summary/
+
 2022 年底 ChatGPT 出現之後，讓大家開始注意到人工智慧技術，竟然已經進步到可以和人類對答如流的程度。
 
 而且 ChatGPT 知識豐富，對大部分的領語都可以侃侃而談，像是《問答、翻譯、寫書、寫信、寫報告、角色扮演》等等，都幾乎和人類做得一樣好，而且絕對比人類快得多。
