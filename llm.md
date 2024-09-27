@@ -28,6 +28,10 @@ GPT 其實只專注訓練一件事，就是預測下一個 token (token 可以�
 
 參考： [李宏毅_生成式導論 2024_第8講：大型語言模型修練史 — 第三階段: 參與實戰，打磨技巧 (Reinforcement Learning from Human Feedback, RLHF)](https://hackmd.io/@shaoeChen/SJ6wjyDfA)
 
+注意：第三階段 RLHF 的目標並不是預測下一個詞，而是如下圖所示的
+
+![](https://hackmd.io/_uploads/SkMWbBuz0.png)
+
 ## 參考
 
 * [github 電子書：大語言模型](https://github.com/LLMBook-zh/LLMBook-zh.github.io)
