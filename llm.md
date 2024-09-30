@@ -25,8 +25,9 @@ GPT 其實只專注訓練一件事，就是預測下一個 token (token 可以�
     * 只要 LLM 的溫度 temperature > 0，預測下一個 token 的時候就不會永遠選機率最大的那個，於是產生的回答就會不一樣
     * 因此我們可以設定溫度 temperature = 0.5 （或更高），讓 LLM 產生 n 次不同的回答，在用人工對這些回答標注好壞
     * 接著用這些好壞排序去訓練 LLM，讓 LLM 可以學習人類想要的回答 （避免產生人類不想要的回答）。
-
-參考： [李宏毅_生成式導論 2024_第8講：大型語言模型修練史 — 第三階段: 參與實戰，打磨技巧 (Reinforcement Learning from Human Feedback, RLHF)](https://hackmd.io/@shaoeChen/SJ6wjyDfA)
+    * 參考： [李宏毅_生成式導論 2024_第8講：大型語言模型修練史 — 第三階段: 參與實戰，打磨技巧 (Reinforcement Learning from Human Feedback, RLHF)](https://hackmd.io/@shaoeChen/SJ6wjyDfA)
+    * 參考： [【强化学习】PPO(Proximal Policy Optimization)近端策略优化算法](https://blog.csdn.net/qq_30615903/article/details/86308045)
+    * [动手学强化学习](https://hrl.boyuai.com/)
 
 注意：第三階段 RLHF 的目標並不是預測下一個詞，而是如下圖所示的
 
