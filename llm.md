@@ -28,6 +28,7 @@ GPT 其實只專注訓練一件事，就是預測下一個 token (token 可以�
     * 參考： [李宏毅_生成式導論 2024_第8講：大型語言模型修練史 — 第三階段: 參與實戰，打磨技巧 (Reinforcement Learning from Human Feedback, RLHF)](https://hackmd.io/@shaoeChen/SJ6wjyDfA)
     * 參考： [【强化学习】PPO(Proximal Policy Optimization)近端策略优化算法](https://blog.csdn.net/qq_30615903/article/details/86308045)
     * [动手学强化学习](https://hrl.boyuai.com/)
+    * [ChatGPT 對話](https://chatgpt.com/c/66f9ee9a-5748-8012-9857-7bd3eff477ed) [Shared](https://chatgpt.com/share/66f9f76d-6424-8012-b203-7f857f4baa69)
 
 注意：第三階段 RLHF 的目標並不是預測下一個詞，而是如下圖所示的
 
