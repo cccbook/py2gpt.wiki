@@ -20,7 +20,7 @@ GPT 其實只專注訓練一件事，就是預測下一個 token (token 可以�
     * 目的就只是訓練語言模型接龍，盡量讓下一個 token 預測的正確率愈高愈好。
 2. 多任務微調：有標記的微調
     * 文本分類、情感分析和問答等任務的數據上進行微調
-3. Instruction Fine-Tuning : 用 QA 資料庫去訓練問答
+3. Instruction Fine-Tuning : 用 QA 資料庫去訓練問答 （仍然使用預測下一個 token 算法學習）
     * 網路上有些問答語料，像是 stackoverflow.com 上就累積了大量的程式問題之問答
     * 搜集很多這樣的問答來訓練 LLM ，讓 LLM 更懂得回答問題。
 4. RLHF (Reinforcement Learning Human Feedback) : 讓 LLM 產生對問題的 n 個回答，然後由人進行排序，再給 LLM 去訓練。
