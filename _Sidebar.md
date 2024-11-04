@@ -33,6 +33,7 @@
 * [從Sigmoid到ReLU](relu)
 * [BPE分詞](bpe)
 * [多模態](multimodel)
+* [從RLHF到DPO](rlhf_dpo)
 * [參考](reference)
 
 ## 思想遊戲
