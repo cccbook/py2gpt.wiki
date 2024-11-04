@@ -32,6 +32,7 @@
 * [卷積神經網路CNN](cnn)
 * [從Sigmoid到ReLU](relu)
 * [BPE分詞](bpe)
+* [多模態](multimodel)
 * [參考](reference)
 
 ## 思想遊戲
