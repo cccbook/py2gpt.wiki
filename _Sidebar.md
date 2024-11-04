@@ -33,3 +33,7 @@
 * [從Sigmoid到ReLU](relu)
 * [BPE分詞](bpe)
 * [參考](reference)
+
+## 思想遊戲
+
+* [融合MCTS在LLM中](mcts_llm)
