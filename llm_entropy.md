@@ -52,7 +52,7 @@ $$
 \Delta H = \sum_{t=1}^n \big( \log P(token_t) - \log P(token_t | token_{t-w}, \ldots, token_{t-1}) \big)
 $$
 
-這項熵差 $\Delta H\) 可以視為模型透過學習上下文資訊而減少的序列不確定性。
+這項熵差 $\Delta H$ 可以視為模型透過學習上下文資訊而減少的序列不確定性。
 
 ---
 
