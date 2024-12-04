@@ -4,8 +4,8 @@ LLM 可以看成一個『容錯的語料壓縮技術』，就像 JPEG 一樣。
 
 但是因為容錯，所以不需要是無損壓縮，因此和 Kolmogorov complexity 所說的壓縮是不同的。
 
-所以像 Ilya 將 LLM 類比為 Kolmogorov complexity 時，必須要注意允許損失容錯的這個特性。
+所以像 Ilya 將 LLM 類比為 Kolmogorov complexity 時，必須要注意有損壓縮的這個特性。
 
 如果從『高階馬可夫模型』來進行理論分析，或許會有些數學結果出來。
 
-我想未來有可能會有『高階馬可夫模型的容錯 Kolmogorov Complexity 分析』這樣的數學出現 ...
+我想未來有可能會有『高階馬可夫模型的有損 Kolmogorov Complexity 壓縮分析』這樣的數學出現 ...
