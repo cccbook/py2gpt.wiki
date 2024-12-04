@@ -40,3 +40,4 @@
 ## 思想遊戲
 
 * [融合MCTS在LLM中](mcts_llm)
+* [LLM 所造成的熵差異 -- 用模型做壓縮](llm_entropy)
