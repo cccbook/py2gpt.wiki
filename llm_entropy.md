@@ -23,10 +23,13 @@ $$
 ### 2. 加入 LLM 的條件熵 $H_{conditional}\)  
 
 當引入 LLM 時，每個 token 的生成被認為是基於其上下文的條件機率分佈決定的，即：  
+
 $$
 P(token_t | token_{t-w}, \ldots, token_{t-1})
 $$  
+
 條件熵可以表述為：  
+
 $$
 H_{conditional} = - \sum_{t=1}^n \log P(token_t | token_{t-w}, \ldots, token_{t-1})
 $$
@@ -44,6 +47,7 @@ $$
 $$
 
 將其具體化為序列的對數機率分佈後，可得：  
+
 $$
 \Delta H = \sum_{t=1}^n \big( \log P(token_t) - \log P(token_t | token_{t-w}, \ldots, token_{t-1}) \big)
 $$
