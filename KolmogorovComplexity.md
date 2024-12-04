@@ -17,7 +17,9 @@ LLM 可以看成一個『容錯的語料壓縮技術』，就像 JPEG 一樣。
 * [Theory and Applications of Probabilistic Kolmogorov Complexity](https://ar5iv.org/html/2205.14718), Zhenjian Lu, Igor C. Oliveira.
 
 
-* ChatGPT 對話 -- https://chatgpt.com/c/674fb688-e8f8-8012-98e8-b23458de97a2
+* ChatGPT 對話
+    * https://chatgpt.com/c/674fb688-e8f8-8012-98e8-b23458de97a2
+    * https://chatgpt.com/share/674fb840-5388-8012-9ec8-fd15407d9519
 
 ## 該論文簡介
 
