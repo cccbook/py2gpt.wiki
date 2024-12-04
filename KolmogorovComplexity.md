@@ -50,3 +50,9 @@ LLM 可以看成一個『容錯的語料壓縮技術』，就像 JPEG 一樣。
 
 ### 詳細內容
 完整文章可以參考 [[arXiv 原文](https://ar5iv.org/html/2205.14718)](https://ar5iv.org/html/2205.14718)【8】。該文提供了詳細的數學框架和應用，適合深入研究壓縮和隨機計算的讀者。
+
+## 更多論文
+
+* [The No Free Lunch Theorem, Kolmogorov Complexity,
+and the Role of Inductive Biases in Machine Learning](https://arxiv.org/pdf/2304.05366)
+
