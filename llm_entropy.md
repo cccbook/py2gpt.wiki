@@ -8,7 +8,7 @@ ccc: 我想說的是，LLM 可以代表那個 Markov Model，然後對下一個 
 
 ---
 
-### 1. 無模型熵 $H_{unconditional}\)  
+### 1. 無模型熵 $H_{unconditional}$  
 
 在無模型的情況下，每個 token  $token_t$ 被視為獨立同分佈（i.i.d.），因此文本序列的總體熵是所有 token 熵的總和：  
 
