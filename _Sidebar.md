@@ -34,6 +34,7 @@
 * [BPE分詞](bpe)
 * [多模態](multimodel)
 * [從RLHF到DPO](rlhf_dpo)
+* [Perplexity](Perplexity)
 * [KolmogorovComplexity](KolmogorovComplexity)
 * [參考](reference)
 
