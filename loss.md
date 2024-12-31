@@ -1,6 +1,8 @@
 # 損失函數 Loss
 
-* [chatgpt:常用的損失函數列表](https://chatgpt.com/c/67737d1c-6930-8012-a6bd-94e2951c501c)
+* [chatgpt:常用的損失函數列表](https://chatgpt.com/share/67737da1-d69c-8012-921b-9fd7ef388ba9)
+    * https://chatgpt.com/c/67737d1c-6930-8012-a6bd-94e2951c501c
+
 
 神經網路的反傳遞算法，通常用在有標準答案的問題上面，這種問題有兩類：
 
